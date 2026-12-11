@@ -1,4 +1,4 @@
-const V='scab-20261211-2151';
+const V='scab-20261211-2301';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const LIB='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(async c=>{await c.addAll(CORE);try{await c.put(LIB,await fetch(LIB,{mode:'no-cors'}))}catch(x){}}));self.skipWaiting()});
