@@ -7,12 +7,12 @@ Alle Daten bleiben auf dem jeweiligen Gerät. Nichts wird an einen Server geschi
 ## Auf GitHub stellen (einmalig)
 
 1. Auf github.com ein Gratis-Konto erstellen.
-2. Oben rechts **+** → **New repository**. Als Name `scab-rennen` eingeben, **Public** wählen und dann **Create repository**.
+2. Oben rechts **+** → **New repository**. Als Name `scab_rennen` eingeben, **Public** wählen und dann **Create repository**.
 3. Auf der neuen Seite den Link **uploading an existing file** anklicken.
 4. Alle Dateien aus diesem Ordner hineinziehen (index.html, sw.js, manifest.webmanifest und die drei .png). Diese Anleitung (README.md) darf mit.
 5. Unten **Commit changes** klicken.
 6. Danach **Settings** → links **Pages** → unter «Branch» `main` und `/ (root)` wählen und dann **Save**.
-7. Nach 1–2 Minuten ist die App erreichbar unter: `https://DEIN-BENUTZERNAME.github.io/scab-rennen/`
+7. Nach 1–2 Minuten ist die App erreichbar unter: `https://axlkray.github.io/scab_rennen/`
 
 Diese Adresse auf der Club-Homepage verlinken.
 
