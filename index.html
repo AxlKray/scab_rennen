@@ -173,7 +173,7 @@ select.chip.none{color:var(--mute);font-weight:500}
 .sheet .box{border:1px solid #999;border-radius:3px;height:2.3em;width:7.2em;margin-left:auto;position:relative}
 .sheet .box i{position:absolute;right:.3em;bottom:.1em;font-style:normal;color:#999;font-size:.8em}
 .sheet.a4{aspect-ratio:210/297;width:min(100%,560px);overflow:visible;font-size:clamp(10px,2.6vw,13px)}.sheet.a4 .sh{border-radius:3px 3px 0 0}.sheet .cst{font-size:1.15em;margin-bottom:.4em}.sheet .cst .csline{display:inline-block;width:8em;border-bottom:1px solid #555}.sheet .csub{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin:1.3em 0 .2em}.sheet .csub b{font-size:1.25em}.sheet .csub span{color:#666}.sheet td.bx{border-left:1px solid #ccc}.sheet .cblk{display:flex;gap:1.5em}.sheet .cblk>span{flex:1;display:flex;gap:.4em;align-items:baseline}.sheet .cblk .csline{flex:1;width:auto}.sheet .cbt{margin-top:1em}.sheet .cbt{margin-top:.6em}.sheet .cbt td{height:2.35em}.sheet .qr{width:7.6em;height:7.6em;flex:none;margin:0 -.4em -.4em 0}.guide{max-width:760px}.guide .gsec{margin:0 0 22px}.guide h3{margin:0 0 6px;color:#2f6db3}.guide ol{margin:0;padding-left:1.3em}.guide li{margin:5px 0;line-height:1.45}.guide .tag{display:inline-block;border-radius:6px;padding:0 6px;font-weight:600}.guide .tag.g{background:#e9f6ec}.guide .tag.r{background:#fde8e7}.guide .tag.y{background:#fff6dc}
-.sheet .ft{margin-top:auto;color:#999;font-size:.8em;display:flex;justify-content:space-between}
+.sheet .qrw{display:flex;flex-direction:column;align-items:center;gap:.2em}.sheet .ft{margin-top:auto;color:#999;font-size:.8em;display:flex;justify-content:space-between}
 .drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;background:var(--soft)}
 .drop.on{border-color:var(--red)}
 .imp{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -10596,7 +10596,7 @@ function sheetHtml(k,t){
   
   <table><thead><tr><th>Disziplin</th><th>Letztes</th><th>Bestes</th><th style="text-align:right">Neu</th></tr></thead><tbody>${disc().map(d=>{const h=history(k.id,t.date,d.k);
     return `<tr><td><b>${esc(dName(d,k,t))}</b><small>${esc(d.u)}${byOf(t,d)?' · Messung: '+esc(byOf(t,d)):''}</small></td><td>${h.last?esc(fmtV(h.last.v,d))+`<small>${esc(fmtShort(h.last.date))}</small>`:'–'}</td><td>${h.best?esc(fmtV(h.best.v,d))+`<small>${esc(fmtShort(h.best.date))}</small>`:'–'}</td><td><div class="box"></div></td></tr>`}).join('')}</tbody></table>
-  <div class="ft" style="align-items:flex-end"><span>ID ${esc(k.id)} · Test ${esc(t.date)}</span>${qrSvg(qrText(k,t))}</div></div></div>`;
+  <div class="ft" style="justify-content:flex-end"><div class="qrw">${qrSvg(qrText(k,t))}<span>ID ${esc(k.id)}</span></div></div></div></div>`;
 }
 function carSetup(){const tr=$('#track');if(tr){const upd=()=>{const n=tr.children.length,i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));carIdx=i;$('#carpos').textContent=n?(i+1)+' / '+n:'';$('[data-act=carprev]').disabled=n<2;$('[data-act=carnext]').disabled=n<2};tr.scrollLeft=Math.min(carIdx,tr.children.length-1)*tr.clientWidth;tr.addEventListener('scroll',()=>{clearTimeout(upd.h);upd.h=setTimeout(upd,60)});const ro=new ResizeObserver(()=>{tr.scrollLeft=carIdx*tr.clientWidth});ro.observe(tr);upd()}}
 after.blaetter=()=>{carSetup();$$('[data-sel]').forEach(c=>c.addEventListener('change',()=>{c.checked?sel.add(c.dataset.sel):sel.delete(c.dataset.sel);carIdx=0;render()}))};
@@ -10665,7 +10665,7 @@ function makePdf(ks,t){
     });
     const yb=top+D.length*rowH+8;
     if(yb<H-24){doc.setFontSize(8);doc.setTextColor(120);doc.text('Bemerkungen',M,yb);doc.setDrawColor(200);for(let y=yb+7;y<H-14;y+=7)doc.line(M,y,y>H-35?W-M-31:W-M,y)}
-    doc.setFontSize(7);doc.setTextColor(140);doc.text('ID '+k.id+'  ·  Test '+t.date,M,H-6);qrPdf(doc,qrText(k,t),W-M-26,H-31,26);
+    qrPdf(doc,qrText(k,t),W-M-26,H-34,26);doc.setFontSize(7);doc.setTextColor(140);doc.text('ID '+k.id,W-M-13,H-4.5,{align:'center'});
   });
   return pdf.output('arraybuffer');
 }
@@ -10764,55 +10764,73 @@ function ocrTo28(m,w,h){let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=
   let ox=Math.round(14-cx),oy=Math.round(14-cy);ox=Math.min(Math.max(ox,0),28-tw);oy=Math.min(Math.max(oy,0),28-th);
   const o=new Float32Array(784);for(let y=0;y<th;y++)for(let x=0;x<tw;x++)o[(oy+y)*28+ox+x]=a[y*tw+x];return o}
 // read one box: returns {probs, dec}
-function ocrBox(g,bg,W,b){const ins=Math.floor((b.y1-b.y0)*.12),X0=b.x0+ins,Y0=b.y0+ins,w=b.x1-b.x0-2*ins,h=b.y1-b.y0-2*ins;if(w<5||h<5)return null;
-  const d=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=(Y0+y)*W+X0+x;d[y*w+x]=bg[p]-g[p]}
-  const ink=new Uint8Array(w*h),ero=new Uint8Array(w*h);for(let p=0;p<w*h;p++)ink[p]=d[p]>.12?1:0;
+function ocrBox(g,bg,W,b){const P=b.prof,ins=P?1:Math.floor((b.y1-b.y0)*.12),X0=b.x0+ins,Y0=b.y0+ins,w=b.x1-b.x0-2*ins,h=b.y1-b.y0-2*ins;if(w<5||h<5)return null;
+  const d=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=(Y0+y)*W+X0+x;if(P){const by=Y0+y-b.y0,bx=X0+x-b.x0,m=P.t+1;if(P.xl[by]<0||bx<=P.xl[by]+m||bx>=P.xr[by]-m||P.yt[bx]<0||by<=P.yt[bx]+m||by>=P.yb[bx]-m)continue}d[y*w+x]=bg[p]-g[p]}
+  const dv=[];for(let p=0;p<w*h;p++)if(d[p]>.03)dv.push(d[p]);dv.sort((a,b)=>a-b);const dmx=dv.length>20?dv[Math.floor(dv.length*.97)]:.4,T1=Math.min(.12,Math.max(.05,.3*dmx)),T2=Math.min(.25,Math.max(.1,.6*dmx));
+  const ink=new Uint8Array(w*h),ero=new Uint8Array(w*h);for(let p=0;p<w*h;p++)ink[p]=d[p]>T1?1:0;
   for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){const p=y*w+x;ero[p]=ink[p]&ink[p+1]&ink[p+w]&ink[p+w+1]}
-  const m=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=y*w+x;m[p]=(ero[p]||(x&&ero[p-1])||(y&&ero[p-w])||(x&&y&&ero[p-w-1])||d[p]>.25)?1:0}
+  const m=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=y*w+x;m[p]=(ero[p]||(x&&ero[p-1])||(y&&ero[p-w])||(x&&y&&ero[p-w-1])||d[p]>T2)?1:0}
   const L=ocrLabel(m,w,h,true);const comps=[];for(let i=1;i<=L.n;i++){const s=L.st[i];if(s.a<4)continue;comps.push({x0:s.x0,x1:s.x1,y0:s.y0,y1:s.y1,ls:[i]})}
   const big=comps.filter(c=>c.y1-c.y0>h*.28).sort((a,b)=>a.x0-b.x0),small=comps.filter(c=>c.y1-c.y0<=h*.28);
   let G=[];for(const c of big){const g0=G[G.length-1];if(g0&&c.x0<g0.x1-Math.max(2,(c.x1-c.x0)*.3)){g0.x1=Math.max(g0.x1,c.x1);g0.y0=Math.min(g0.y0,c.y0);g0.y1=Math.max(g0.y1,c.y1);g0.ls.push(...c.ls)}else G.push({...c,ls:[...c.ls]})}
-  if(!G.length)return{probs:[],dec:null};
+  if(!G.length)return{segs:[],dec:null};
   const hs=G.map(g=>g.y1-g.y0).sort((a,b)=>a-b),hmed=hs[hs.length>>1];const inG=g=>{const S=new Set(g.ls);return p=>S.has(L.lab[p])};
-  const NG=[];for(const gp of G){const gw=gp.x1-gp.x0,hg=Math.max(gp.y1-gp.y0,hmed),k=Math.round(gw/(.62*hg));
+  const dots=[];for(const c of small){const ch=c.y1-c.y0,cw=c.x1-c.x0;if(ch<=.38*hmed&&cw<=.5*hmed){dots.push(c);continue}if(ch<.2*hmed)continue;const gap=.15*hmed,t=G.find(g=>c.x0<g.x1+gap&&c.x1>g.x0-gap);if(t){t.x0=Math.min(t.x0,c.x0);t.x1=Math.max(t.x1,c.x1);t.y0=Math.min(t.y0,c.y0);t.y1=Math.max(t.y1,c.y1);t.ls.push(...c.ls)}}
+  const cls=gp=>{const f=inG(gp),gw=gp.x1-gp.x0,gh=gp.y1-gp.y0,mm=new Float32Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)mm[y*gw+x]=f((gp.y0+y)*w+gp.x0+x)?1:0;return ocrClassify(ocrTo28(mm,gw,gh))};
+  const segs=[];for(const gp of G){const gw=gp.x1-gp.x0,hg=Math.max(gp.y1-gp.y0,hmed),k=Math.round(gw/(.62*hg)),whole={probs:[cls(gp)],pen:0};
     if(gw>1.05*hg&&k>=2){const f=inG(gp),col=new Array(gw).fill(0);for(let y=0;y<h;y++)for(let x=0;x<gw;x++)if(f(y*w+gp.x0+x))col[x]++;
       const cuts=[];for(let q=1;q<k;q++){const c0=Math.floor(gw*q/k),r=Math.floor(gw/(3*k)),lo=Math.max(1,c0-r),hi=Math.min(gw-1,c0+r);let bi=lo;for(let x=lo;x<hi;x++)if(col[x]<col[bi])bi=x;cuts.push(bi)}
       const E=[0,...cuts,gw],parts=[];for(let i=0;i<E.length-1;i++){let ya=h,yb=-1;for(let y=0;y<h;y++)for(let x=E[i];x<E[i+1];x++)if(f(y*w+gp.x0+x)){if(y<ya)ya=y;if(y>yb)yb=y}if(yb<0)continue;parts.push({x0:gp.x0+E[i],x1:gp.x0+E[i+1],y0:ya,y1:yb+1,ls:gp.ls})}
-      if(parts.every(p=>p.y1-p.y0>=.5*hmed))NG.push(...parts);else NG.push(gp)}else NG.push(gp)}
-  G=NG;const base=Math.max(...G.map(g=>g.y1)),top=Math.min(...G.map(g=>g.y0));let dec=null;
-  for(const c of small){const cy=(c.y0+c.y1)/2;if(cy>top+(base-top)*.55){const xm=(c.x0+c.x1)/2,k=G.filter(g=>(g.x0+g.x1)/2<xm).length;if(k>0&&k<G.length)dec=k}}
-  const probs=G.map(gp=>{const f=inG(gp),gw=gp.x1-gp.x0,gh=gp.y1-gp.y0,mm=new Float32Array(gw*gh);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)mm[y*gw+x]=f((gp.y0+y)*w+gp.x0+x)?1:0;return ocrClassify(ocrTo28(mm,gw,gh))});
-  return{probs,dec}}
+      if(parts.length>1&&parts.every(p=>p.y1-p.y0>=.5*hmed)){const sp={probs:parts.map(cls),pen:0};if(gw>1.45*hg)whole.pen=1.5;else sp.pen=1.5;segs.push({alts:[whole,sp],x0:gp.x0,x1:gp.x1});continue}}
+    segs.push({alts:[whole],x0:gp.x0,x1:gp.x1})}
+  const base=Math.max(...G.map(g=>g.y1)),top=Math.min(...G.map(g=>g.y0));let dec=null;
+  for(const c of dots){const cy=(c.y0+c.y1)/2;if(cy>top+(base-top)*.55){const xm=(c.x0+c.x1)/2,k=segs.filter(g=>(g.x0+g.x1)/2<xm).length;if(k>0&&k<segs.length)dec=k}}
+  return{segs,dec}}
 // pick most plausible value from digit probabilities
-function ocrValue(r,last){if(!r||!r.probs.length)return null;const P=r.probs,opts=P.map(p=>[...p.keys()].sort((a,b)=>p[b]-p[a]).slice(0,2));let best=null;
-  const rec=(i,acc,lp)=>{if(i===P.length){const digs=acc.join('');for(let dp=0;dp<digs.length;dp++){if(r.dec!=null&&dp!==r.dec)continue;const v=dp?parseFloat(digs.slice(0,dp)+'.'+digs.slice(dp)):parseFloat(digs);if(!(v>0))continue;
-      const pen=r.dec!=null||dp===0?0:1.5;const sc=lp-pen-(last>0?4*Math.abs(Math.log(v/last)):0);if(!best||sc>best.sc)best={sc,v}}return}
-    for(const d of opts[i])rec(i+1,[...acc,d],lp+Math.log(Math.max(P[i][d],1e-6)))};
-  if(P.length>6)return null;rec(0,[],0);if(!best)return null;
-  const conf=Math.min(...P.map(p=>Math.max(...p)));const unsure=conf<.8||(last>0&&Math.abs(Math.log(best.v/last))>.35)||(!(last>0)&&r.dec==null&&P.length>2);
+function ocrValue(r,last){if(!r||!r.segs?.length)return null;let best=null;
+  const rec=(i,acc,lp,dd,cf)=>{if(acc.length>6)return;if(i===r.dec)dd=acc.length;
+    if(i===r.segs.length){const digs=acc.join('');for(let dp=0;dp<digs.length;dp++){if(r.dec!=null&&dp!==dd)continue;const v=dp?parseFloat(digs.slice(0,dp)+'.'+digs.slice(dp)):parseFloat(digs);if(!(v>0))continue;
+      const pen=r.dec!=null||dp===0?0:1.5;const sc=lp-pen-(last>0?4*Math.abs(Math.log(v/last)):0);if(!best||sc>best.sc)best={sc,v,cf,n:digs.length}}return}
+    for(const al of r.segs[i].alts){const sub=(j,a2,l2,c2)=>{if(j===al.probs.length){rec(i+1,a2,l2-al.pen,dd,c2);return}const p=al.probs[j];for(const d of [...p.keys()].sort((a,b)=>p[b]-p[a]).slice(0,2))sub(j+1,[...a2,d],l2+Math.log(Math.max(p[d],1e-6)),Math.min(c2,Math.max(...p)))};sub(0,acc,lp,cf)}};
+  rec(0,[],0,null,1);if(!best)return null;
+  const unsure=best.cf<.8||(last>0&&Math.abs(Math.log(best.v/last))>.35)||(!(last>0)&&r.dec==null&&best.n>2);
   return{v:best.v,unsure}}
 async function ocrPhoto(file){
   const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
   const hs=Math.min(1,2000/Math.max(bmp.width,bmp.height)),HW=Math.round(bmp.width*hs),HH=Math.round(bmp.height*hs);
   const hc=document.createElement('canvas');hc.width=HW;hc.height=HH;const hx=hc.getContext('2d',{willReadFrequently:true});hx.drawImage(bmp,0,0,HW,HH);
-  const sc=1200/Math.max(bmp.width,bmp.height),W=Math.round(bmp.width*sc),H=Math.round(bmp.height*sc);
+  const sc=Math.min(1600,Math.max(bmp.width,bmp.height))/Math.max(bmp.width,bmp.height),W=Math.round(bmp.width*sc),H=Math.round(bmp.height*sc);
   const c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(bmp,0,0,W,H);
   const px=cx.getImageData(0,0,W,H).data,g=new Float32Array(W*H);for(let i=0;i<W*H;i++)g[i]=(.299*px[4*i]+.587*px[4*i+1]+.114*px[4*i+2])/255;
   const I=new Float64Array((W+1)*(H+1));for(let y=0;y<H;y++){let row=0;for(let x=0;x<W;x++){row+=g[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+row}}
-  const bg=new Float32Array(W*H),R=20;for(let y=0;y<H;y++){const ya=Math.max(0,y-R),yb=Math.min(H,y+R+1);for(let x=0;x<W;x++){const xa=Math.max(0,x-R),xb=Math.min(W,x+R+1);bg[y*W+x]=(I[yb*(W+1)+xb]-I[ya*(W+1)+xb]-I[yb*(W+1)+xa]+I[ya*(W+1)+xa])/((yb-ya)*(xb-xa))}}
-  const dark=new Uint8Array(W*H);for(let i=0;i<W*H;i++)dark[i]=bg[i]-g[i]>.10?1:0;
+  const bg=new Float32Array(W*H),R=Math.round(20*Math.max(W,H)/1200);for(let y=0;y<H;y++){const ya=Math.max(0,y-R),yb=Math.min(H,y+R+1);for(let x=0;x<W;x++){const xa=Math.max(0,x-R),xb=Math.min(W,x+R+1);bg[y*W+x]=(I[yb*(W+1)+xb]-I[ya*(W+1)+xb]-I[yb*(W+1)+xa]+I[ya*(W+1)+xa])/((yb-ya)*(xb-xa))}}
+  const detect=thr=>{const dark=new Uint8Array(W*H);for(let i=0;i<W*H;i++)dark[i]=bg[i]-g[i]>thr?1:0;
   const L=ocrLabel(dark,W,H,false);const boxes=[];
-  for(let i=1;i<=L.n;i++){const s=L.st[i],w=s.x1-s.x0,h=s.y1-s.y0;if(w>W*.06&&w<W*.4&&h>H*.02&&h<H*.12&&w/h>1.6&&w/h<4.5&&s.a/(w*h)<.35)boxes.push(s)}
+  for(let i=1;i<=L.n;i++){const s=L.st[i],w=s.x1-s.x0,h=s.y1-s.y0;if(w>W*.04&&w<W*.4&&h>H*.015&&h<H*.12&&w/h>1.6&&w/h<4.5&&s.a/(w*h)<.35){s.i=i;boxes.push(s)}}
+  for(const s of boxes){const w=s.x1-s.x0,h=s.y1-s.y0,xl=new Int32Array(h).fill(-1),xr=new Int32Array(h).fill(-1),yt=new Int32Array(w).fill(-1),yb=new Int32Array(w).fill(-1);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(L.lab[(s.y0+y)*W+s.x0+x]===s.i){if(xl[y]<0)xl[y]=x;xr[y]=x;if(yt[x]<0)yt[x]=y;yb[x]=y}
+    const runs=[];for(let y=Math.floor(h*.35);y<h*.65;y++){if(xl[y]<0)continue;let r=0;while(xl[y]+r<w&&L.lab[(s.y0+y)*W+s.x0+xl[y]+r]===s.i)r++;runs.push(r)}runs.sort((a,b)=>a-b);const fx=(A,n,ok,def)=>{const v=[];for(let i=0;i<n;i++)if(A[i]>=0&&ok(A[i]))v.push(i);for(let i=0;i<n;i++){if(A[i]>=0&&ok(A[i]))continue;let lo=-1,hi=-1;for(const j of v){if(j<i)lo=j;else{hi=j;break}}A[i]=lo<0&&hi<0?def:lo<0?A[hi]:hi<0?A[lo]:Math.round(A[lo]+(A[hi]-A[lo])*(i-lo)/(hi-lo))}};fx(xl,h,v=>v<w*.25,0);fx(xr,h,v=>v>w*.75,w-1);fx(yt,w,v=>v<h*.35,0);fx(yb,w,v=>v>h*.65,h-1);s.prof={xl,xr,yt,yb,t:Math.min(Math.max(runs[runs.length>>1]||2,2),Math.floor(h*.12))}}
+  return{L,boxes}};
+  let L,boxes=[];for(const thr of [.10,.07,.05,.035]){const r=detect(thr);if(r.boxes.length>boxes.length){L=r.L;boxes=r.boxes}if(boxes.length>=disc().length*2)break}
   // group boxes into sheets (columns)
   boxes.sort((a,b)=>(a.x0+a.x1)-(b.x0+b.x1));const cols=[];
   for(const b of boxes){const cxm=(b.x0+b.x1)/2,cl=cols.find(k=>Math.abs(k.cx-cxm)<(b.x1-b.x0)*.8);if(cl)cl.b.push(b);else cols.push({cx:cxm,b:[b]})}
   const out=[];
+  const med=A=>{const B=[...A].sort((x,y)=>x-y);return B[B.length>>1]};
+  for(const cl of cols){const mw=med(cl.b.map(b=>b.x1-b.x0)),mh=med(cl.b.map(b=>b.y1-b.y0));const mx=med(cl.b.map(b=>(b.x0+b.x1)/2));cl.b=cl.b.filter(b=>Math.abs(b.x1-b.x0-mw)<=mw*.18&&Math.abs((b.x0+b.x1)/2-mx)<=mw*.25&&b.y1-b.y0<=mh*1.4)}
   for(const cl of cols.filter(k=>k.b.length>=2)){cl.b.sort((a,b)=>a.y0-b.y0);
     const bx0=Math.min(...cl.b.map(b=>b.x0)),bx1=Math.max(...cl.b.map(b=>b.x1)),bw=bx1-bx0,by1=Math.max(...cl.b.map(b=>b.y1)),bh=cl.b[0].y1-cl.b[0].y0;
-    let qr=null;if(window.jsQR){const tryQ=(x0,y0,x1,y1)=>{x0=Math.max(0,Math.round(x0*HW/W));y0=Math.max(0,Math.round(y0*HH/H));x1=Math.min(HW,Math.round(x1*HW/W));y1=Math.min(HH,Math.round(y1*HH/H));if(x1-x0<20||y1-y0<20)return null;const d=hx.getImageData(x0,y0,x1-x0,y1-y0);return jsQR(d.data,d.width,d.height,{inversionAttempts:'dontInvert'})?.data||null};
-      qr=tryQ(bx0-bw*.3,by1,bx1+bw*.4,by1+bh*6)||(cols.length===1?tryQ(0,0,W,H):null)}
-    out.push({qr,reads:cl.b.map(b=>ocrBox(g,bg,W,b))})}
-  return out}
+    out.push({qr:null,cx:(bx0+bx1)/2,reg:[bx0-bw*.35,by1-bh,bx1+bw*.5,by1+bh*6.5],reads:(()=>{const yc=cl.b.map(b=>(b.y0+b.y1)/2),df=yc.slice(1).map((y,i)=>y-yc[i]),pt=df.length?med(df):0,o=[];cl.b.forEach((b,i)=>{if(i&&pt>0){const k=Math.min(3,Math.round(df[i-1]/pt)-1);for(let j=0;j<k;j++)o.push(null)}o.push(ocrBox(g,bg,W,b))});return o})()});continue;
+  }
+  if(window.jsQR&&out.length){const f=bmp.width/W;
+    const qrAt=(x0,y0,x1,y1,mx)=>{x0=Math.max(0,x0*f);y0=Math.max(0,y0*f);x1=Math.min(bmp.width,x1*f);y1=Math.min(bmp.height,y1*f);const sw=x1-x0,sh=y1-y0;if(sw<20||sh<20)return null;
+      const k=Math.min(1,mx/Math.max(sw,sh)),cw=Math.round(sw*k),ch=Math.round(sh*k);const c2=document.createElement('canvas');c2.width=cw;c2.height=ch;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(bmp,x0,y0,sw,sh,0,0,cw,ch);
+      const r=jsQR(x2.getImageData(0,0,cw,ch).data,cw,ch,{inversionAttempts:'attemptBoth'});if(!r||!/^JOT:/.test(r.data))return null;const L2=r.location;return{data:r.data,x:(x0+((L2.topLeftCorner.x+L2.bottomRightCorner.x)/2)/k)/f}};
+    for(const o of out){for(const mx of [1400,900,600]){const r=qrAt(...o.reg,mx);if(r){o.qr=r.data;break}}}
+    const used=new Set(out.map(o=>o.qr).filter(Boolean));
+    if(out.some(o=>!o.qr)){const tries=[[0,0,W,H,2200],[0,0,W,H,1400],[0,0,W/2,H,1600],[W/2,0,W,H,1600],[0,H/2,W,H,1600],[0,0,W,H*.6,1600]];
+      for(const tq of tries){if(!out.some(o=>!o.qr))break;const r=qrAt(...tq);if(!r||used.has(r.data))continue;const free=out.filter(o=>!o.qr).sort((a,b)=>Math.abs(a.cx-r.x)-Math.abs(b.cx-r.x));free[0].qr=r.data;used.add(r.data)}}}
+  return out.map(o=>({qr:o.qr,reads:o.reads}))}
 async function ocrSheets(file){
   const t=curTest(),D=disc(),R=await ocrPhoto(file);if(!R.length)throw new Error('keine Kästchen gefunden');
   return R.map(r=>{let kid='',why='';const m=String(r.qr||'').match(/^JOT:([^:]+):(\d{8})(?::([^,]*),([^,]*),(\d*))?$/);if(m){if(S.kids[m[1]])kid=m[1];else if(m[3]){const c=matchKid({name:m[3],vorname:m[4]});if(c&&(!m[5]||String(S.kids[c].jg)===m[5]))kid=c}if(m[2]!==t.date.replace(/-/g,''))why='Blatt von einem anderen Test'}
