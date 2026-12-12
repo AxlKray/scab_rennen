@@ -11831,7 +11831,7 @@ function csvRows(t){t=t.replace(/^﻿/,'');const L=t.split(/\r?\n/).filter(l=>l.
 const sexOf=v=>{v=String(v||'').trim().toLowerCase();return /^(w|f|d|mä|ma?dch|frau|weib|girl|fem)/.test(v)&&!/^ma?nn/.test(v)?'w':/^(m|h|k|herr|knab|boy|mal)/.test(v)?'m':''};
 const jgOf=v=>{const s=String(v??'').trim();if(/^\d{5}$/.test(s)){const d=new Date(Date.UTC(1899,11,30)+(+s)*864e5);return d.getUTCFullYear()}const m=s.match(/(19|20)\d\d/);if(m)return +m[0];const k=s.match(/^(?:\d{1,2}\.\d{1,2}\.)?(\d\d)$/);if(k){const y=+k[1];return y>(new Date().getFullYear()%100)?1900+y:2000+y}return null};
 function rowsLocal(rows){const H=rows.findIndex(r=>r.some(c=>/^(nach)?name$|^nachname$/i.test(String(c).trim())));if(H<0)return null;const h=rows[H].map(c=>String(c).trim().toLowerCase());
-  const f=re=>h.findIndex(c=>re.test(c));const iN=f(/^(nach)?name$|^nachname$/),iV=f(/^vorname$/),iJ=f(/jahrg|^jg\.?$|geburt|^jahr$/),iS=f(/geschl|^sex$|^m\/w$|^w\/m$|kategorie|^kat\.?$/),iR=f(/^(start)?(nr|nummer)\.?$|^startnummer$|^str\.?nr\.?$/);
+  const f=re=>h.findIndex(c=>re.test(c));const iN=f(/^(nach)?name$|^nachname$/),iV=f(/^vorname$/),iJ=f(/jahrg|^jg\.?$|geburt|^jahr$/),iS=f(/geschl|^sex$|^m\/w$|^w\/m$|kategorie|^kat\.?$/),iR=f(/^(start)?(nr|nummer)\.?$|^startnummer$|^str\.?nr\.?$|^bib\.?$|^dossard$|^st\.?-?nr\.?$/);
   if(iV<0||iJ<0||iS<0)return null;
   return rows.slice(H+1).map(r=>({name:String(r[iN]??'').trim(),vorname:String(r[iV]??'').trim(),jg:jgOf(r[iJ]),sex:sexOf(r[iS]),nr:iR>=0&&String(r[iR]).trim()!==''?parseInt(r[iR]):null})).filter(o=>o.name||o.vorname)}
 function cimpPrompt(name,text,withImg){return `Du liest eine Teilnehmerliste für ein Langlauf-Clubrennen eines Schweizer Skiclubs (${withImg?'Foto oder Scan einer Liste, evtl. handgeschrieben':'Tabelle oder Text'}).
@@ -11842,7 +11842,7 @@ Regeln:
 - name = Nachname, vorname = Vorname. Steht beides in einer Spalte, sinnvoll trennen (typische Vornamen erkennen).
 - jg = vierstelliger Jahrgang. Aus einem Geburtsdatum nur das Jahr. Unbekannt → null.
 - sex = "w" oder "m": aus Spalte Geschlecht/Kategorie (Damen, Mädchen, D, w, f → "w"; Herren, Knaben, H, m → "m"), sonst aus dem Vornamen schliessen.
-- nr = Startnummer, falls in der Liste vorhanden, sonst null.
+- nr = Startnummer/Bib, falls in der Liste vorhanden, sonst null. Nie selbst Nummern erfinden oder durchnummerieren.
 - Überschriften, Summen, leere oder durchgestrichene Zeilen weglassen. Nichts erfinden, jede Person nur einmal.`}
 let cimp=null;
 const nkey=o=>(String(o.name)+'|'+String(o.vorname)).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
@@ -11863,7 +11863,7 @@ function cimpRender(){const d=$('#dlg');if(!cimp)return;const r=clRace();const b
     let list=t.includes('\t')||t.includes(';')?rowsLocal(csvRows(t)):null;
     if(!list)list=t.split(/\r?\n/).map(personLine).filter(Boolean).map(o=>({name:o.name,vorname:o.vorname,jg:o.jg,sex:o.sex||guessSex(o.vorname),nr:o.nr,tg:o.tg||''}));
     const have=new Set([...cimpPool().map(nkey),...cimp.rows.map(nkey)]);
-    for(const o of list){o.on=!have.has(nkey(o));have.add(nkey(o));cimp.rows.push(o)}
+    const pool=new Set(cimpPool().map(nkey));for(const o of list){o.on=!have.has(nkey(o))||(!cimp.jo&&o.nr!=null&&pool.has(nkey(o))&&!cimp.rows.some(x=>nkey(x)===nkey(o)));have.add(nkey(o));cimp.rows.push(o)}
     cimp.files.push({name:'Eingefügte Liste',status:list.length?'ok':'err',n:list.length,err:'Keine Personen erkannt'});cimpRender()});
   const dr=$('#cdrop');dr.addEventListener('dragover',e=>{e.preventDefault();e.stopPropagation();dr.classList.add('on')});dr.addEventListener('dragleave',()=>dr.classList.remove('on'));dr.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();dr.classList.remove('on');cimpAdd([...e.dataTransfer.files])});
   $$('[data-ci]').forEach(x=>x.addEventListener('change',()=>{const o=cimp.rows[x.dataset.ci],f=x.dataset.f;o[f]=f==='on'?x.checked:f==='jg'?jgOf(x.value):x.value.trim();cimpRender()}));
@@ -11883,7 +11883,7 @@ async function cimpPump(){if(cimpBusy)return;cimpBusy=true;
         if(typeof out==='string')out=JSON.parse(out);list=out?.teilnehmer}
       list=(Array.isArray(list)?list:[]).map(o=>({name:String(o.name||'').trim(),vorname:String(o.vorname||'').trim(),jg:jgOf(o.jg),sex:sexOf(o.sex),nr:Number.isFinite(parseInt(o.nr))?parseInt(o.nr):null})).filter(o=>o.name||o.vorname);
       const have=new Set([...cimpPool().map(nkey),...cimp.rows.map(nkey)]);
-      for(const o of list){o.on=!have.has(nkey(o));have.add(nkey(o));cimp.rows.push(o)}
+      const pool=new Set(cimpPool().map(nkey));for(const o of list){o.on=!have.has(nkey(o))||(!cimp.jo&&o.nr!=null&&pool.has(nkey(o))&&!cimp.rows.some(x=>nkey(x)===nkey(o)));have.add(nkey(o));cimp.rows.push(o)}
       f.n=list.length;f.status=list.length?'ok':'err';if(!list.length)f.err='keine Personen gefunden'}
     catch(e){f.status='err';f.err=e?.code==='not_granted'?'Claude nicht erlaubt':e?.code==='rate_limited'?'zu viele Anfragen, später nochmals':(e?.message||e?.code||String(e))}
     if($('#dlg').open&&$('#cdrop'))cimpRender()}}
@@ -11894,10 +11894,11 @@ async function cimpApply(){if(cimp.jo){let n=0,u=0;
       {const jg=o.jg||new Date().getFullYear()-10;await put('kids',{id:kidId(o.name,o.vorname,jg),name:o.name,vorname:o.vorname,jg,sex:o.sex,tg:o.tg||'',active:true});n++}}
     $('#dlg').close();toast(n+' Kinder übernommen'+(u?', '+u+' Gruppen geändert':''));return}
   const r=clRace();let n=0;
-  for(const o of cimp.rows.filter(o=>o.on&&o.sex&&(o.name||o.vorname))){const used=Object.values(CL.ppl).some(x=>+x.nr===o.nr);
+  let u=0;for(const o of cimp.rows.filter(o=>o.on&&(o.name||o.vorname))){const ex=Object.values(CL.ppl).find(x=>nkey(x)===nkey(o)&&(!o.jg||x.jg===o.jg));const used=o.nr!=null&&Object.values(CL.ppl).some(x=>x.id!==ex?.id&&x.nr!=null&&x.nr!==''&&+x.nr===o.nr);
+    if(ex){if(o.nr!=null&&o.nr>=0&&!used&&+ex.nr!==o.nr){cput('ppl',{...ex,nr:o.nr});u++}continue}if(!o.sex)continue;
     const cat=autoCat({jg:o.jg||2000,sex:o.sex},r?.date);
     cput('ppl',{id:uid(),nr:o.nr!=null&&o.nr>=0&&!used?o.nr:null,name:o.name,vorname:o.vorname,jg:o.jg||2000,sex:o.sex,active:true});n++}
-  $('#dlg').close();toast(n+' Teilnehmer übernommen')}
+  $('#dlg').close();toast(n+' Teilnehmer übernommen'+(u?', '+u+(u>1?' Bibs':' Bib')+' gesetzt':''))}
 document.addEventListener('dragover',e=>{if((clubMode?view()==='teilnehmer':view()==='kinder')&&!$('#dlg').open&&[...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();document.body.classList.add('dropping')}});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dropping')});
 document.addEventListener('drop',e=>{document.body.classList.remove('dropping');if((clubMode?view()==='teilnehmer':view()==='kinder')&&!$('#dlg').open&&e.dataTransfer?.files?.length){e.preventDefault();cimpAdd([...e.dataTransfer.files])}});
