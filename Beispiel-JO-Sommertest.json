@@ -1,0 +1,1507 @@
+{
+ "app": "jotest",
+ "kind": "jo",
+ "v": 1,
+ "saved": "2026-12-12T12:54:33.897Z",
+ "kids": {
+  "k1vkctt3": {
+   "id": "k1vkctt3",
+   "name": "Brunner",
+   "vorname": "Lena",
+   "jg": 2013,
+   "sex": "w",
+   "tg": "TG1",
+   "active": true,
+   "ex": true
+  },
+  "k0y5ua2d": {
+   "id": "k0y5ua2d",
+   "name": "Gerber",
+   "vorname": "Nico",
+   "jg": 2013,
+   "sex": "m",
+   "tg": "TG1",
+   "active": true,
+   "ex": true
+  },
+  "k130yv5h": {
+   "id": "k130yv5h",
+   "name": "Imhof",
+   "vorname": "Mia",
+   "jg": 2013,
+   "sex": "w",
+   "tg": "TG1",
+   "active": true,
+   "ex": true
+  },
+  "k0625uwj": {
+   "id": "k0625uwj",
+   "name": "Kälin",
+   "vorname": "Jonas",
+   "jg": 2013,
+   "sex": "m",
+   "tg": "TG1",
+   "active": false,
+   "ex": true
+  },
+  "k1gvl8qh": {
+   "id": "k1gvl8qh",
+   "name": "Zurbriggen",
+   "vorname": "Elin",
+   "jg": 2014,
+   "sex": "w",
+   "tg": "TG2",
+   "active": false,
+   "ex": true
+  },
+  "k0f9ah9y": {
+   "id": "k0f9ah9y",
+   "name": "Fässler",
+   "vorname": "Tim",
+   "jg": 2014,
+   "sex": "m",
+   "tg": "TG2",
+   "active": true,
+   "ex": true
+  },
+  "k00s8srm": {
+   "id": "k00s8srm",
+   "name": "Odermatt",
+   "vorname": "Lara",
+   "jg": 2014,
+   "sex": "w",
+   "tg": "TG2",
+   "active": false,
+   "ex": true
+  },
+  "k1h6ouoc": {
+   "id": "k1h6ouoc",
+   "name": "Schmid",
+   "vorname": "Noah",
+   "jg": 2014,
+   "sex": "m",
+   "tg": "TG2",
+   "active": true,
+   "ex": true
+  },
+  "k1cduj2u": {
+   "id": "k1cduj2u",
+   "name": "Ammann",
+   "vorname": "Sofia",
+   "jg": 2014,
+   "sex": "w",
+   "tg": "TG2",
+   "active": true,
+   "ex": true
+  },
+  "k1ln7g9w": {
+   "id": "k1ln7g9w",
+   "name": "Wyss",
+   "vorname": "Luis",
+   "jg": 2013,
+   "sex": "m",
+   "tg": "TG1",
+   "active": true,
+   "ex": true
+  },
+  "k02xgwxj": {
+   "id": "k02xgwxj",
+   "name": "Bühler",
+   "vorname": "Jana",
+   "jg": 2015,
+   "sex": "w",
+   "tg": "TG3",
+   "active": false,
+   "ex": true
+  },
+  "k03ymx8z": {
+   "id": "k03ymx8z",
+   "name": "Meier",
+   "vorname": "Elias",
+   "jg": 2015,
+   "sex": "m",
+   "tg": "TG3",
+   "active": true,
+   "ex": true
+  },
+  "k0zk79il": {
+   "id": "k0zk79il",
+   "name": "Arnold",
+   "vorname": "Nina",
+   "jg": 2015,
+   "sex": "w",
+   "tg": "TG3",
+   "active": true,
+   "ex": true
+  },
+  "k0o2h6vv": {
+   "id": "k0o2h6vv",
+   "name": "Baumann",
+   "vorname": "Leo",
+   "jg": 2015,
+   "sex": "m",
+   "tg": "TG3",
+   "active": true,
+   "ex": true
+  },
+  "k1j3kc45": {
+   "id": "k1j3kc45",
+   "name": "Huber",
+   "vorname": "Mila",
+   "jg": 2016,
+   "sex": "w",
+   "tg": "TG4",
+   "active": true,
+   "ex": true,
+   "berg": "klein"
+  },
+  "k1sx98zw": {
+   "id": "k1sx98zw",
+   "name": "Keller",
+   "vorname": "Finn",
+   "jg": 2016,
+   "sex": "m",
+   "tg": "TG4",
+   "active": true,
+   "ex": true
+  },
+  "k05s7zn3": {
+   "id": "k05s7zn3",
+   "name": "Steiner",
+   "vorname": "Lia",
+   "jg": 2017,
+   "sex": "w",
+   "tg": "TG5",
+   "active": true,
+   "ex": true
+  },
+  "k1mdynl0": {
+   "id": "k1mdynl0",
+   "name": "Frei",
+   "vorname": "Jan",
+   "jg": 2017,
+   "sex": "m",
+   "tg": "TG5",
+   "active": true,
+   "ex": true
+  },
+  "k06vh057": {
+   "id": "k06vh057",
+   "name": "Graf",
+   "vorname": "Emma",
+   "jg": 2019,
+   "sex": "w",
+   "tg": "TG5",
+   "active": true,
+   "ex": true
+  },
+  "k0eslt7o": {
+   "id": "k0eslt7o",
+   "name": "Roth",
+   "vorname": "Leon",
+   "jg": 2019,
+   "sex": "m",
+   "tg": "TG5",
+   "active": true,
+   "ex": true
+  }
+ },
+ "tests": {
+  "y43vgc": {
+   "id": "y43vgc",
+   "date": "2023-06-17",
+   "weather": "sonnig, 20 °C",
+   "place": "Schule Ried",
+   "ex": true
+  },
+  "m1p39r": {
+   "id": "m1p39r",
+   "date": "2023-09-16",
+   "weather": "bewölkt, 12 °C",
+   "place": "Schule Ried",
+   "ex": true
+  },
+  "6xjr3t": {
+   "id": "6xjr3t",
+   "date": "2024-06-15",
+   "weather": "sonnig, 24 °C",
+   "place": "Schule Ried",
+   "ex": true
+  },
+  "37s9ji": {
+   "id": "37s9ji",
+   "date": "2024-09-21",
+   "weather": "Nebel, 9 °C",
+   "place": "Schule Ried",
+   "ex": true
+  },
+  "wp4n2y": {
+   "id": "wp4n2y",
+   "date": "2025-06-14",
+   "weather": "sonnig, 22 °C",
+   "place": "Schule Ried",
+   "ex": true
+  },
+  "a0k4m9": {
+   "id": "a0k4m9",
+   "date": "2025-09-20",
+   "weather": "bewölkt, 14 °C",
+   "place": "Schule Ried",
+   "ex": true
+  },
+  "1twi5b": {
+   "id": "1twi5b",
+   "date": "2026-06-13",
+   "weather": "sonnig, heiss",
+   "place": "Schule Ried",
+   "ex": true
+  },
+  "my0hrg": {
+   "id": "my0hrg",
+   "date": "2026-09-19",
+   "weather": "leichter Regen, 11 °C",
+   "place": "Schule Ried",
+   "ex": true
+  }
+ },
+ "results": {
+  "6xjr3t_k1vkctt3": {
+   "id": "6xjr3t_k1vkctt3",
+   "test": "6xjr3t",
+   "kid": "k1vkctt3",
+   "v": {
+    "hock": 10.05,
+    "skigang": 16.08,
+    "kreuz": 8.8,
+    "liege": 75,
+    "seil": 136,
+    "sprint": 12.59,
+    "berg": 17.25
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "37s9ji_k1vkctt3": {
+   "id": "37s9ji_k1vkctt3",
+   "test": "37s9ji",
+   "kid": "k1vkctt3",
+   "v": {
+    "hock": 9.93,
+    "skigang": 16.83,
+    "kreuz": 8.2,
+    "liege": 75,
+    "seil": 143,
+    "sprint": 12.61,
+    "berg": 18
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k1vkctt3": {
+   "id": "wp4n2y_k1vkctt3",
+   "test": "wp4n2y",
+   "kid": "k1vkctt3",
+   "v": {
+    "hock": 10.2,
+    "skigang": 17.78,
+    "kreuz": 8.6,
+    "liege": 78,
+    "seil": 141,
+    "sprint": 11.12,
+    "berg": 16.41
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k1vkctt3": {
+   "id": "a0k4m9_k1vkctt3",
+   "test": "a0k4m9",
+   "kid": "k1vkctt3",
+   "v": {
+    "hock": 9.51,
+    "skigang": 17.51,
+    "kreuz": 7.6,
+    "liege": 78,
+    "seil": 145,
+    "sprint": 11.52,
+    "berg": 16.05
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k1vkctt3": {
+   "id": "1twi5b_k1vkctt3",
+   "test": "1twi5b",
+   "kid": "k1vkctt3",
+   "v": {
+    "hock": 10.9,
+    "skigang": 17.77,
+    "kreuz": 8,
+    "liege": 83,
+    "seil": 144,
+    "sprint": 11.79,
+    "berg": 16.82
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k1vkctt3": {
+   "id": "my0hrg_k1vkctt3",
+   "test": "my0hrg",
+   "kid": "k1vkctt3",
+   "v": {
+    "hock": 10.35,
+    "skigang": 17.75,
+    "kreuz": 7.3,
+    "liege": 80,
+    "seil": 153,
+    "sprint": 10.65,
+    "berg": 17.21
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "y43vgc_k0y5ua2d": {
+   "id": "y43vgc_k0y5ua2d",
+   "test": "y43vgc",
+   "kid": "k0y5ua2d",
+   "v": {
+    "hock": 9.7,
+    "skigang": 16.8,
+    "kreuz": 8.5,
+    "liege": 70,
+    "seil": 145,
+    "sprint": 12.98,
+    "berg": 18
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "m1p39r_k0y5ua2d": {
+   "id": "m1p39r_k0y5ua2d",
+   "test": "m1p39r",
+   "kid": "k0y5ua2d",
+   "v": {
+    "hock": 9.49,
+    "skigang": 17.36,
+    "kreuz": 7.8,
+    "liege": 74,
+    "seil": 132,
+    "sprint": 12.17,
+    "berg": 18.03
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "6xjr3t_k0y5ua2d": {
+   "id": "6xjr3t_k0y5ua2d",
+   "test": "6xjr3t",
+   "kid": "k0y5ua2d",
+   "v": {
+    "hock": 9.88,
+    "skigang": 17.39,
+    "kreuz": 8.2,
+    "liege": 77,
+    "seil": 146,
+    "sprint": 12.03,
+    "berg": 15.93
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "37s9ji_k0y5ua2d": {
+   "id": "37s9ji_k0y5ua2d",
+   "test": "37s9ji",
+   "kid": "k0y5ua2d",
+   "v": {
+    "hock": 10.11,
+    "skigang": 18.65,
+    "kreuz": 7.8,
+    "liege": 79,
+    "seil": 145,
+    "sprint": 11.46,
+    "berg": 16.25
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k0y5ua2d": {
+   "id": "wp4n2y_k0y5ua2d",
+   "test": "wp4n2y",
+   "kid": "k0y5ua2d",
+   "v": {
+    "hock": 11.15,
+    "skigang": 18.11,
+    "kreuz": 7.4,
+    "liege": 78,
+    "seil": 152,
+    "sprint": 11.31,
+    "berg": 16.49
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k0y5ua2d": {
+   "id": "a0k4m9_k0y5ua2d",
+   "test": "a0k4m9",
+   "kid": "k0y5ua2d",
+   "v": {
+    "hock": 10.47,
+    "skigang": 19.27,
+    "kreuz": 7.2,
+    "liege": 77,
+    "seil": 158,
+    "sprint": 11.63,
+    "berg": 16.16
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k0y5ua2d": {
+   "id": "1twi5b_k0y5ua2d",
+   "test": "1twi5b",
+   "kid": "k0y5ua2d",
+   "v": {
+    "hock": 10.49,
+    "skigang": 18.12,
+    "kreuz": 6.9,
+    "liege": 81,
+    "seil": 159,
+    "sprint": 11.13,
+    "berg": 15.53
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k0y5ua2d": {
+   "id": "my0hrg_k0y5ua2d",
+   "test": "my0hrg",
+   "kid": "k0y5ua2d",
+   "v": {
+    "hock": 11.21,
+    "skigang": 18.44,
+    "kreuz": 6.9,
+    "liege": 89,
+    "seil": 166,
+    "sprint": 10.03,
+    "berg": 14.55
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k130yv5h": {
+   "id": "wp4n2y_k130yv5h",
+   "test": "wp4n2y",
+   "kid": "k130yv5h",
+   "v": {
+    "hock": 11.25,
+    "skigang": 18.91,
+    "kreuz": 7.2,
+    "liege": 84,
+    "seil": 154,
+    "sprint": 9.9,
+    "berg": 15.17
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k130yv5h": {
+   "id": "a0k4m9_k130yv5h",
+   "test": "a0k4m9",
+   "kid": "k130yv5h",
+   "v": {
+    "hock": 12.09,
+    "skigang": 20.41,
+    "kreuz": 6.7,
+    "liege": 86,
+    "seil": 175,
+    "sprint": 10.32,
+    "berg": 14.73
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k130yv5h": {
+   "id": "1twi5b_k130yv5h",
+   "test": "1twi5b",
+   "kid": "k130yv5h",
+   "v": {
+    "hock": 12.72,
+    "skigang": 20.08,
+    "kreuz": 6.7,
+    "liege": 87,
+    "seil": 182,
+    "sprint": 9.47,
+    "berg": 13.29
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k130yv5h": {
+   "id": "my0hrg_k130yv5h",
+   "test": "my0hrg",
+   "kid": "k130yv5h",
+   "v": {
+    "hock": 11.47,
+    "skigang": 22.41,
+    "kreuz": 6.9,
+    "liege": 99,
+    "seil": 175,
+    "sprint": 9.33,
+    "berg": 14.31
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k0625uwj": {
+   "id": "wp4n2y_k0625uwj",
+   "test": "wp4n2y",
+   "kid": "k0625uwj",
+   "v": {
+    "hock": 10,
+    "skigang": 18.33,
+    "kreuz": 8.2,
+    "liege": 82,
+    "seil": 152,
+    "sprint": 10.88,
+    "berg": 16.29
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k0625uwj": {
+   "id": "a0k4m9_k0625uwj",
+   "test": "a0k4m9",
+   "kid": "k0625uwj",
+   "v": {
+    "hock": 9.86,
+    "skigang": 17.39,
+    "kreuz": 7.3,
+    "liege": 76,
+    "seil": 154,
+    "sprint": 10.54,
+    "berg": 17.19
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k1gvl8qh": {
+   "id": "wp4n2y_k1gvl8qh",
+   "test": "wp4n2y",
+   "kid": "k1gvl8qh",
+   "v": {
+    "hock": 12.16,
+    "skigang": 21.59,
+    "kreuz": 6.5,
+    "liege": 92,
+    "seil": 163,
+    "sprint": 10.43,
+    "berg": 14.2
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k0f9ah9y": {
+   "id": "wp4n2y_k0f9ah9y",
+   "test": "wp4n2y",
+   "kid": "k0f9ah9y",
+   "v": {
+    "hock": 11.42,
+    "skigang": 19.47,
+    "kreuz": 7,
+    "liege": 93,
+    "seil": 166,
+    "sprint": 10.28,
+    "berg": 14.4
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k0f9ah9y": {
+   "id": "a0k4m9_k0f9ah9y",
+   "test": "a0k4m9",
+   "kid": "k0f9ah9y",
+   "v": {
+    "hock": 12.07,
+    "skigang": 19.95,
+    "kreuz": 6.7,
+    "liege": 88,
+    "seil": 160,
+    "sprint": 10.23,
+    "berg": 13.6
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k0f9ah9y": {
+   "id": "1twi5b_k0f9ah9y",
+   "test": "1twi5b",
+   "kid": "k0f9ah9y",
+   "v": {
+    "hock": 12.88,
+    "skigang": 21.48,
+    "kreuz": 6.3,
+    "liege": 98,
+    "seil": 165,
+    "sprint": 9.46,
+    "berg": 14.73
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k0f9ah9y": {
+   "id": "my0hrg_k0f9ah9y",
+   "test": "my0hrg",
+   "kid": "k0f9ah9y",
+   "v": {
+    "hock": 12.2,
+    "skigang": 21.47,
+    "kreuz": 6.4,
+    "liege": 99,
+    "seil": 174,
+    "sprint": 9.96,
+    "berg": 13.99
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k00s8srm": {
+   "id": "wp4n2y_k00s8srm",
+   "test": "wp4n2y",
+   "kid": "k00s8srm",
+   "v": {
+    "hock": 10.27,
+    "skigang": 17.58,
+    "kreuz": 8,
+    "liege": 77,
+    "seil": 148,
+    "sprint": 11.84,
+    "berg": 16.33
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k00s8srm": {
+   "id": "a0k4m9_k00s8srm",
+   "test": "a0k4m9",
+   "kid": "k00s8srm",
+   "v": {
+    "hock": 9.48,
+    "skigang": 17.21,
+    "kreuz": 7.9,
+    "liege": 74,
+    "seil": 149,
+    "sprint": 11.84,
+    "berg": 17.35
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k1h6ouoc": {
+   "id": "wp4n2y_k1h6ouoc",
+   "test": "wp4n2y",
+   "kid": "k1h6ouoc",
+   "v": {
+    "hock": 10.99,
+    "skigang": 18.24,
+    "kreuz": 7,
+    "liege": 89,
+    "seil": 167,
+    "sprint": 9.94,
+    "berg": 14.9
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k1h6ouoc": {
+   "id": "a0k4m9_k1h6ouoc",
+   "test": "a0k4m9",
+   "kid": "k1h6ouoc",
+   "v": {
+    "hock": 11.91,
+    "skigang": 18.3,
+    "kreuz": 6.9,
+    "liege": 87,
+    "seil": 165,
+    "sprint": 9.86,
+    "berg": 16.15
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k1h6ouoc": {
+   "id": "1twi5b_k1h6ouoc",
+   "test": "1twi5b",
+   "kid": "k1h6ouoc",
+   "v": {
+    "hock": 11.04,
+    "skigang": 19.11,
+    "kreuz": 7.3,
+    "liege": 84,
+    "seil": 154,
+    "sprint": 9.92,
+    "berg": 13.81
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k1h6ouoc": {
+   "id": "my0hrg_k1h6ouoc",
+   "test": "my0hrg",
+   "kid": "k1h6ouoc",
+   "v": {
+    "hock": 11.23,
+    "skigang": 19.45,
+    "kreuz": 7.2,
+    "liege": 91,
+    "seil": 161,
+    "sprint": 10.02,
+    "berg": 13.61
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k1cduj2u": {
+   "id": "wp4n2y_k1cduj2u",
+   "test": "wp4n2y",
+   "kid": "k1cduj2u",
+   "v": {
+    "hock": 10.85,
+    "skigang": 19.19,
+    "kreuz": 7.7,
+    "liege": 80,
+    "seil": 142,
+    "sprint": 11.43,
+    "berg": 15.36
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k1cduj2u": {
+   "id": "a0k4m9_k1cduj2u",
+   "test": "a0k4m9",
+   "kid": "k1cduj2u",
+   "v": {
+    "hock": 11.39,
+    "skigang": 17.78,
+    "kreuz": 7.1,
+    "liege": 82,
+    "seil": 145,
+    "sprint": 11.35,
+    "berg": 15.64
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k1cduj2u": {
+   "id": "1twi5b_k1cduj2u",
+   "test": "1twi5b",
+   "kid": "k1cduj2u",
+   "v": {
+    "hock": 10.58,
+    "skigang": 18.23,
+    "kreuz": 7.5,
+    "liege": 86,
+    "seil": 159,
+    "sprint": 10.57,
+    "berg": 14.39
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k1cduj2u": {
+   "id": "my0hrg_k1cduj2u",
+   "test": "my0hrg",
+   "kid": "k1cduj2u",
+   "v": {
+    "hock": 10.55,
+    "skigang": 19.27,
+    "kreuz": 7.4,
+    "liege": 80,
+    "seil": 149,
+    "sprint": 10.56,
+    "berg": 16.05
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k1ln7g9w": {
+   "id": "wp4n2y_k1ln7g9w",
+   "test": "wp4n2y",
+   "kid": "k1ln7g9w",
+   "v": {
+    "hock": 11.03,
+    "skigang": 18.9,
+    "kreuz": 7.5,
+    "liege": 79,
+    "seil": 156,
+    "sprint": 10.52,
+    "berg": 15.62
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k1ln7g9w": {
+   "id": "1twi5b_k1ln7g9w",
+   "test": "1twi5b",
+   "kid": "k1ln7g9w",
+   "v": {
+    "hock": 11.12,
+    "skigang": 19.18,
+    "kreuz": 7.5,
+    "liege": 82,
+    "seil": 155,
+    "sprint": 10.71,
+    "berg": 15.44
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k1ln7g9w": {
+   "id": "my0hrg_k1ln7g9w",
+   "test": "my0hrg",
+   "kid": "k1ln7g9w",
+   "v": {
+    "hock": 11.3,
+    "skigang": 19.59,
+    "kreuz": 7.2,
+    "liege": 86,
+    "seil": 164,
+    "sprint": 10.16,
+    "berg": 14.53
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k02xgwxj": {
+   "id": "wp4n2y_k02xgwxj",
+   "test": "wp4n2y",
+   "kid": "k02xgwxj",
+   "v": {
+    "hock": 10.35,
+    "skigang": 19.26,
+    "kreuz": 7.3,
+    "liege": 78,
+    "seil": 139,
+    "sprint": 11.51,
+    "berg": 15.52
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k02xgwxj": {
+   "id": "a0k4m9_k02xgwxj",
+   "test": "a0k4m9",
+   "kid": "k02xgwxj",
+   "v": {
+    "hock": 10.77,
+    "skigang": 18.88,
+    "kreuz": 7.2,
+    "liege": 83,
+    "seil": 143,
+    "sprint": 11.56,
+    "berg": 15.55
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k03ymx8z": {
+   "id": "wp4n2y_k03ymx8z",
+   "test": "wp4n2y",
+   "kid": "k03ymx8z",
+   "v": {
+    "hock": 10.23,
+    "skigang": 17.58,
+    "kreuz": 8.2,
+    "liege": 76,
+    "seil": 138,
+    "sprint": 12.16,
+    "berg": 16.67
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k03ymx8z": {
+   "id": "a0k4m9_k03ymx8z",
+   "test": "a0k4m9",
+   "kid": "k03ymx8z",
+   "v": {
+    "hock": 9.85,
+    "skigang": 17.93,
+    "kreuz": 8.5,
+    "liege": 77,
+    "seil": 138,
+    "sprint": 12.12,
+    "berg": 18.17
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k03ymx8z": {
+   "id": "my0hrg_k03ymx8z",
+   "test": "my0hrg",
+   "kid": "k03ymx8z",
+   "v": {
+    "hock": 10.32,
+    "skigang": 17.16,
+    "kreuz": 7.5,
+    "liege": 81,
+    "seil": 142,
+    "sprint": 11.16,
+    "berg": 15.83
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k0zk79il": {
+   "id": "wp4n2y_k0zk79il",
+   "test": "wp4n2y",
+   "kid": "k0zk79il",
+   "v": {
+    "hock": 9.42,
+    "skigang": 17.91,
+    "kreuz": 8.9,
+    "liege": 70,
+    "seil": 136,
+    "sprint": 12.91,
+    "berg": 17.04
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k0zk79il": {
+   "id": "a0k4m9_k0zk79il",
+   "test": "a0k4m9",
+   "kid": "k0zk79il",
+   "v": {
+    "hock": 10.33,
+    "skigang": 16.3,
+    "kreuz": 8.6,
+    "liege": 79,
+    "seil": 143,
+    "sprint": 12.48,
+    "berg": 18.31
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k0zk79il": {
+   "id": "1twi5b_k0zk79il",
+   "test": "1twi5b",
+   "kid": "k0zk79il",
+   "v": {
+    "hock": 10.3,
+    "skigang": 16.52,
+    "kreuz": 7.6,
+    "liege": 78,
+    "seil": 149,
+    "sprint": 12.12,
+    "berg": 17.14
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k0zk79il": {
+   "id": "my0hrg_k0zk79il",
+   "test": "my0hrg",
+   "kid": "k0zk79il",
+   "v": {
+    "hock": 10.52,
+    "skigang": 18.94,
+    "kreuz": 7.8,
+    "liege": 79,
+    "seil": 151,
+    "sprint": 11.1,
+    "berg": 16.08
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k0o2h6vv": {
+   "id": "wp4n2y_k0o2h6vv",
+   "test": "wp4n2y",
+   "kid": "k0o2h6vv",
+   "v": {
+    "hock": 10.09,
+    "skigang": 17.47,
+    "kreuz": 7.4,
+    "liege": 79,
+    "seil": 154,
+    "sprint": 11.3,
+    "berg": 16.5
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k0o2h6vv": {
+   "id": "a0k4m9_k0o2h6vv",
+   "test": "a0k4m9",
+   "kid": "k0o2h6vv",
+   "v": {
+    "hock": 10.99,
+    "skigang": 19.2,
+    "kreuz": 7.1,
+    "liege": 80,
+    "seil": 163,
+    "sprint": 11.51,
+    "berg": 15.29
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "1twi5b_k0o2h6vv": {
+   "id": "1twi5b_k0o2h6vv",
+   "test": "1twi5b",
+   "kid": "k0o2h6vv",
+   "v": {
+    "hock": 11.04,
+    "skigang": 20.29,
+    "kreuz": 7.1,
+    "liege": 89,
+    "seil": 151,
+    "sprint": 9.86,
+    "berg": 15.16
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k0o2h6vv": {
+   "id": "my0hrg_k0o2h6vv",
+   "test": "my0hrg",
+   "kid": "k0o2h6vv",
+   "v": {
+    "hock": 11.78,
+    "skigang": 19.51,
+    "kreuz": 6.8,
+    "liege": 90,
+    "seil": 166,
+    "sprint": 9.79,
+    "berg": 14.33
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "wp4n2y_k1j3kc45": {
+   "id": "wp4n2y_k1j3kc45",
+   "test": "wp4n2y",
+   "kid": "k1j3kc45",
+   "v": {
+    "hock": 9.9,
+    "skigang": 15.91,
+    "kreuz": 8.9,
+    "liege": 78,
+    "seil": 146,
+    "sprint": 12.99,
+    "berg": 11.68
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "a0k4m9_k1j3kc45": {
+   "id": "a0k4m9_k1j3kc45",
+   "test": "a0k4m9",
+   "kid": "k1j3kc45",
+   "v": {
+    "hock": 9.36,
+    "skigang": 17.99,
+    "kreuz": 7.9,
+    "liege": 79,
+    "seil": 134,
+    "sprint": 12.57,
+    "berg": 11.63
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "1twi5b_k1j3kc45": {
+   "id": "1twi5b_k1j3kc45",
+   "test": "1twi5b",
+   "kid": "k1j3kc45",
+   "v": {
+    "hock": 10,
+    "skigang": 17.67,
+    "kreuz": 8.4,
+    "liege": 75,
+    "seil": 143,
+    "sprint": 12.07,
+    "berg": 11.16
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "my0hrg_k1j3kc45": {
+   "id": "my0hrg_k1j3kc45",
+   "test": "my0hrg",
+   "kid": "k1j3kc45",
+   "v": {
+    "hock": 9.51,
+    "skigang": 16.71,
+    "kreuz": 7.8,
+    "liege": 77,
+    "seil": 151,
+    "sprint": 11.15,
+    "berg": 10.35
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "wp4n2y_k1sx98zw": {
+   "id": "wp4n2y_k1sx98zw",
+   "test": "wp4n2y",
+   "kid": "k1sx98zw",
+   "v": {
+    "hock": 10.47,
+    "skigang": 18.87,
+    "kreuz": 7.1,
+    "liege": 84,
+    "seil": 162,
+    "sprint": 10.63,
+    "berg": 9.74
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "a0k4m9_k1sx98zw": {
+   "id": "a0k4m9_k1sx98zw",
+   "test": "a0k4m9",
+   "kid": "k1sx98zw",
+   "v": {
+    "hock": 11.22,
+    "skigang": 17.87,
+    "kreuz": 8,
+    "liege": 85,
+    "seil": 156,
+    "sprint": 10.96,
+    "berg": 9.72
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "1twi5b_k1sx98zw": {
+   "id": "1twi5b_k1sx98zw",
+   "test": "1twi5b",
+   "kid": "k1sx98zw",
+   "v": {
+    "hock": 10.96,
+    "skigang": 19.42,
+    "kreuz": 7.6,
+    "liege": 80,
+    "seil": 149,
+    "sprint": 10.69,
+    "berg": 15.57
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "my0hrg_k1sx98zw": {
+   "id": "my0hrg_k1sx98zw",
+   "test": "my0hrg",
+   "kid": "k1sx98zw",
+   "v": {
+    "hock": 10.78,
+    "skigang": 20,
+    "kreuz": 7.6,
+    "liege": 81,
+    "seil": 149,
+    "sprint": 9.91,
+    "berg": 14.35
+   },
+   "bc": "gross",
+   "ex": true
+  },
+  "a0k4m9_k05s7zn3": {
+   "id": "a0k4m9_k05s7zn3",
+   "test": "a0k4m9",
+   "kid": "k05s7zn3",
+   "v": {
+    "hock": 9.51,
+    "skigang": 15.55,
+    "kreuz": 8.9,
+    "liege": 74,
+    "seil": 136,
+    "sprint": 13.73,
+    "berg": 10.71
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "1twi5b_k05s7zn3": {
+   "id": "1twi5b_k05s7zn3",
+   "test": "1twi5b",
+   "kid": "k05s7zn3",
+   "v": {
+    "hock": 9.09,
+    "skigang": 16.9,
+    "kreuz": 8.6,
+    "liege": 68,
+    "seil": 129,
+    "sprint": 11.86,
+    "berg": 10.69
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "my0hrg_k05s7zn3": {
+   "id": "my0hrg_k05s7zn3",
+   "test": "my0hrg",
+   "kid": "k05s7zn3",
+   "v": {
+    "hock": 9.25,
+    "skigang": 17.57,
+    "kreuz": 8,
+    "liege": 71,
+    "seil": 136,
+    "sprint": 12.52,
+    "berg": 11.36
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "wp4n2y_k1mdynl0": {
+   "id": "wp4n2y_k1mdynl0",
+   "test": "wp4n2y",
+   "kid": "k1mdynl0",
+   "v": {
+    "hock": 11.32,
+    "skigang": 19.21,
+    "kreuz": 7.5,
+    "liege": 86,
+    "seil": 160,
+    "sprint": 10.39,
+    "berg": 9.44
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "a0k4m9_k1mdynl0": {
+   "id": "a0k4m9_k1mdynl0",
+   "test": "a0k4m9",
+   "kid": "k1mdynl0",
+   "v": {
+    "hock": 11.59,
+    "skigang": 19.45,
+    "kreuz": 7.7,
+    "liege": 85,
+    "seil": 150,
+    "sprint": 10.21,
+    "berg": 10.21
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "1twi5b_k1mdynl0": {
+   "id": "1twi5b_k1mdynl0",
+   "test": "1twi5b",
+   "kid": "k1mdynl0",
+   "v": {
+    "hock": 11.79,
+    "skigang": 20.05,
+    "kreuz": 6.9,
+    "liege": 85,
+    "seil": 167,
+    "sprint": 9.91,
+    "berg": 10.01
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "my0hrg_k1mdynl0": {
+   "id": "my0hrg_k1mdynl0",
+   "test": "my0hrg",
+   "kid": "k1mdynl0",
+   "v": {
+    "hock": 10.92,
+    "skigang": 18.96,
+    "kreuz": 7.6,
+    "liege": 88,
+    "seil": 169,
+    "sprint": 10.09,
+    "berg": 8.82
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "wp4n2y_k06vh057": {
+   "id": "wp4n2y_k06vh057",
+   "test": "wp4n2y",
+   "kid": "k06vh057",
+   "v": {
+    "hock": 10.62,
+    "skigang": 16.86,
+    "kreuz": 7.9,
+    "liege": 77,
+    "seil": 142,
+    "sprint": 11.45,
+    "berg": 9.99
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "a0k4m9_k06vh057": {
+   "id": "a0k4m9_k06vh057",
+   "test": "a0k4m9",
+   "kid": "k06vh057",
+   "v": {
+    "hock": 10.27,
+    "skigang": 17.54,
+    "kreuz": 7.9,
+    "liege": 75,
+    "seil": 150,
+    "sprint": 10.93,
+    "berg": 10.61
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "1twi5b_k06vh057": {
+   "id": "1twi5b_k06vh057",
+   "test": "1twi5b",
+   "kid": "k06vh057",
+   "v": {
+    "hock": 10.24,
+    "skigang": 18.88,
+    "kreuz": 7.5,
+    "liege": 87,
+    "seil": 153,
+    "sprint": 11.27,
+    "berg": 9.74
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "my0hrg_k06vh057": {
+   "id": "my0hrg_k06vh057",
+   "test": "my0hrg",
+   "kid": "k06vh057",
+   "v": {
+    "hock": 10.87,
+    "skigang": 19.14,
+    "kreuz": 7.4,
+    "liege": 78,
+    "seil": 147,
+    "sprint": 11.5,
+    "berg": 10.03
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "wp4n2y_k0eslt7o": {
+   "id": "wp4n2y_k0eslt7o",
+   "test": "wp4n2y",
+   "kid": "k0eslt7o",
+   "v": {
+    "hock": 10.26,
+    "skigang": 17.29,
+    "kreuz": 8.5,
+    "liege": 72,
+    "seil": 136,
+    "sprint": 12.79,
+    "berg": 11.48
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "a0k4m9_k0eslt7o": {
+   "id": "a0k4m9_k0eslt7o",
+   "test": "a0k4m9",
+   "kid": "k0eslt7o",
+   "v": {
+    "hock": 9.11,
+    "skigang": 17.03,
+    "kreuz": 8.4,
+    "liege": 70,
+    "seil": 142,
+    "sprint": 12.08,
+    "berg": 10.81
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "1twi5b_k0eslt7o": {
+   "id": "1twi5b_k0eslt7o",
+   "test": "1twi5b",
+   "kid": "k0eslt7o",
+   "v": {
+    "hock": 9.57,
+    "skigang": 18.67,
+    "kreuz": 8.2,
+    "liege": 75,
+    "seil": 137,
+    "sprint": 11.99,
+    "berg": 10.43
+   },
+   "bc": "klein",
+   "ex": true
+  },
+  "my0hrg_k0eslt7o": {
+   "id": "my0hrg_k0eslt7o",
+   "test": "my0hrg",
+   "kid": "k0eslt7o",
+   "v": {
+    "hock": 9.83,
+    "skigang": 18.24,
+    "kreuz": 7.7,
+    "liege": 82,
+    "seil": 153,
+    "sprint": 11.35,
+    "berg": 9.7
+   },
+   "bc": "klein",
+   "ex": true
+  }
+ },
+ "cfg": {
+  "disc": [
+   {
+    "k": "hock",
+    "n": "5er Hocksprung",
+    "u": "m",
+    "dir": 1,
+    "dec": 2
+   },
+   {
+    "k": "skigang",
+    "n": "10er Skigang",
+    "u": "m",
+    "dir": 1,
+    "dec": 2
+   },
+   {
+    "k": "kreuz",
+    "n": "CH Kreuz",
+    "u": "s",
+    "dir": -1,
+    "dec": 1
+   },
+   {
+    "k": "liege",
+    "n": "Retour Liegestütz",
+    "u": "Anz.",
+    "dir": 1,
+    "dec": 0
+   },
+   {
+    "k": "seil",
+    "n": "1 min Springseilen",
+    "u": "Anz.",
+    "dir": 1,
+    "dec": 0
+   },
+   {
+    "k": "sprint",
+    "n": "80 m",
+    "u": "s",
+    "dir": -1,
+    "dec": 2
+   },
+   {
+    "k": "berg",
+    "n": "Berglauf",
+    "u": "min",
+    "dir": -1,
+    "dec": 2
+   }
+  ],
+  "rankBy": "jgsex"
+ }
+}
