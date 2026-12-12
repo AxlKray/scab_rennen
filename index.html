@@ -279,7 +279,7 @@ input[list]::-webkit-calendar-picker-indicator{display:none!important}
 .medal.m1{background:radial-gradient(circle at 35% 30%,#fff3b0,#f2c230 55%,#c9971a)}
 .medal.m2{background:radial-gradient(circle at 35% 30%,#ffffff,#cfd4da 55%,#9aa1a9);color:#2b2f33}
 .medal.m3{background:radial-gradient(circle at 35% 30%,#f6d1ad,#cd8a4f 55%,#9c5f2c);color:#3a1d06}.uhrow.done .uhk:disabled{opacity:1;color:inherit}
-.panel.race{padding:0;overflow:hidden}.panel.race>*:not(.rsh){margin-left:18px;margin-right:18px}.panel.race>:last-child{margin-bottom:18px}
+.panel.race{padding:0;overflow:hidden;border-radius:3px;border:0;background:#fff;color:#151515;box-shadow:0 1px 2px rgba(0,0,0,.15),0 10px 30px -12px rgba(0,0,0,.35)}.panel.race>*:not(.rsh){margin-left:18px;margin-right:18px}.panel.race>:last-child{margin-bottom:18px}
 .rsh{display:flex;align-items:center;gap:12px;background:#2f6db3;color:#fff;padding:14px 18px}.rsh span{display:flex;flex-direction:column;line-height:1.2}.rsh b{font-size:22px}.rsh small{font-size:15px;font-weight:600;opacity:.95}.rsh img{height:44px;width:auto;margin-left:auto;border-radius:2px}.rch{font-size:18px;margin:30px 0 6px;color:var(--red)}.rch .st{font-size:13px;font-weight:400;margin-left:8px}
 .race table{table-layout:fixed;width:100%}.race td.wr{border-left:1px solid var(--line)}.race th:nth-child(5),.race th:nth-child(6){padding-left:10px}
 .cfgrid .cs,.cfgrid .gs{display:none}
@@ -302,7 +302,7 @@ input[list]::-webkit-calendar-picker-indicator{display:none!important}
 .ksc{overflow-x:auto;max-width:100%}
 .ktab th:first-child,.ktab td:first-child{position:sticky;left:0;z-index:1;background:var(--card);min-width:160px}
 .ktab th:last-child,.ktab td:last-child{position:sticky;right:0;z-index:1;background:var(--card);min-width:124px}
-.ktab th.n,.ktab td.n{min-width:100px;width:100px}
+.ktab th.n,.ktab td.n{min-width:72px;width:72px;padding-left:6px;padding-right:6px}.ktab th:first-child,.ktab td:first-child{min-width:0!important;padding-right:10px}
 .ktab{width:max-content;min-width:100%}
 .crt .cm,.crt .sml{display:none}
 @media (max-width:600px){.crt{min-width:0!important}.crt .cv,.crt .cj,.crt .lgl{display:none}.crt .cm{display:inline;font-weight:400}.crt td:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crt .bsp{display:none}.crt td{padding-top:7px;padding-bottom:7px}.crt .medal{width:24px;height:24px;font-size:13px;line-height:24px}.crt .sml{display:inline}.crt th,.crt td{padding-left:4px;padding-right:4px}.crt .c1{width:2.8em!important}.crt .c2{width:2.6em!important}.crt .c6{width:4.6em!important}.crt .c7{width:4.4em!important;font-size:13px}.crt .c8{width:2.6em!important}.crt td:nth-child(7){font-size:13px}}
@@ -10650,9 +10650,9 @@ function makePdf(ks,t){
     ox=i%2?W:0;
     if(i&&!(i%2))pdf.addPage('a4','landscape');
     if(!(i%2)){pdf.setDrawColor(190);pdf.setLineWidth(.2);pdf.setLineDashPattern([1.5,1.5],0);pdf.line(W,4,W,H-4);pdf.setLineDashPattern([],0)}
-    doc.setFillColor(47,109,179);doc.rect(0,0,W,18,'F');
+    doc.setFillColor(222,233,247);doc.rect(0,0,W,18,'F');
     addLogo(doc,W-M,4,10,true);
-    const tx=M;doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(NAME(),tx,8.6);
+    const tx=M;doc.setTextColor(30,70,130);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(NAME(),tx,8.6);
     doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(season(t.date)+' '+t.date.slice(0,4)+'  ·  '+fmtDate(t.date),tx,14);
     if(k.blank){doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120);doc.setDrawColor(150);doc.setLineWidth(.3);
       [['Vorname',M,70],['Name',74,W-M]].forEach(([l,a,b])=>{doc.text(l,a,24);doc.line(a,31,b,31)});
@@ -11187,7 +11187,7 @@ function racePdf(t,iv){
   const xs=[];cols.reduce((x,c,i)=>(xs[i]=x,x+c[1]),M);
   let y=0;
   const top=()=>{
-    doc.setFillColor(47,109,179);doc.rect(0,0,W,24,'F');addLogo(doc,W-M,5,14,true);
+    doc.setFillColor(110,160,215);doc.rect(0,0,W,24,'F');addLogo(doc,W-M,5,14,true);
     doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(NAME()+' · Berglauf-Rennblatt',M,11.5);
     doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(t?season(t.date)+' '+t.date.slice(0,4)+'  ·  '+fmtDate(t.date):fmtDate(todayStr()),M,18.5);
     doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text('Startzeit Rennbeginn:',M,34);if(st==null){doc.setDrawColor(60);doc.setLineWidth(.3);doc.line(M+44,34.8,M+84,34.8)}else doc.text(hms(st),M+46,34);
@@ -11481,7 +11481,7 @@ function pdfTable(doc,{title,sub,sub2,head,rows,right},newPage){
   const rh=Math.max(4,fs*.62);let y=0;
   const cell=(s,i)=>{if(s&&typeof s==='object'){const e=xs[i]+w[i]-2,rw=doc.getTextWidth(String(s.rk));doc.text(String(s.rk),e,y,{align:'right'});doc.text(String(s.s),e-rw-5,y,{align:'right'});if(s.ar){const cx=e-rw-2.4,h=fs*.17,b=fs*.1;doc.setFillColor(...(s.ar>0?[46,125,50]:[196,98,30]));if(s.ar>0)doc.triangle(cx-b,y,cx+b,y,cx,y-h,'F');else doc.triangle(cx-b,y-h,cx+b,y-h,cx,y,'F')}return}s=String(s??'');if(right&&right.includes(i))doc.text(s,xs[i]+w[i]-2,y,{align:'right'});else doc.text(s,xs[i]+1,y)};
   const top=()=>{
-    doc.setFillColor(47,109,179);doc.rect(0,0,W,4,'F');
+    doc.setFillColor(110,160,215);doc.rect(0,0,W,4,'F');
     doc.setTextColor(20);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(title,M,15);
     doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(100);doc.text(sub||'',M,21);if(sub2){doc.setFontSize(8);doc.text(doc.splitTextToSize(sub2,W-2*M-45)[0],M,25.5)}
     addLogo(doc,W-M,7,15,true);
@@ -11568,7 +11568,7 @@ function bergPdf(){
   const doc=pdfDoc();const W=297,H=210,M=12,GAP=8,CW=(W-2*M-GAP)/2,RH=7.2;let first=true;
   const lt=testsArr().at(-1);
   const MED=[[236,193,60],[196,201,209],[200,132,80]];
-  const top=(c)=>{doc.setFillColor(47,109,179);doc.rect(0,0,W,4,'F');doc.setTextColor(20);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Berglauf '+BL[c]+' · Bestenliste aller Zeiten',M,15);
+  const top=(c)=>{doc.setFillColor(110,160,215);doc.rect(0,0,W,4,'F');doc.setTextColor(20);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Berglauf '+BL[c]+' · Bestenliste aller Zeiten',M,15);
     doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(110);doc.text('Pro Alter'+(bgSex==='w'||bgSex==='m'?' · '+sexL(bgSex):bgSex==='ws'?' · Mädchen und Knaben getrennt':'')+' · Stand '+fmtDate(todayStr()),M,21);addLogo(doc,W-M,7,15,true)};
   for(const c of ['gross','klein']){const B=bergData(c);if(!B||!B.jgs.length)continue;
     if(!first)doc.addPage('a4','landscape');first=false;top(c);
@@ -12015,10 +12015,10 @@ function cSheetHtml(r,b){const pl=planOf(b.gs[0].cat)||'';
   ${b.gs.map(g=>`<div class="csub"><b>${esc(catL(g.cat))}</b><span>Strecke: ${esc(lapL(lapOf(r,g.cat)))}</span></div><table><thead><tr><th style="width:3em">Bib</th><th>Name</th><th style="width:3.5em">JG</th><th style="width:19%">Ziel</th><th style="width:19%">Zeit</th></tr></thead><tbody>${g.L.map(o=>`<tr><td>${o.nr}</td><td><b>${esc(o.p.name)}</b> ${esc(o.p.vorname)}${o.p.ex?'<sup class="bsp">Bsp</sup>':''}</td><td>${esc(o.p.jg)}</td><td class="bx"></td><td class="bx"></td></tr>`).join('')}</tbody></table>`).join('')}
   <div class="ft"><span>${esc(clName())}</span><span></span></div></div></div>`}
 const cLapsL=(r,b)=>[...new Set(b.gs.map(g=>lapL(lapOf(r,g.cat))))].join(' / ');
-function cBlankHtml(r,b){const pl=planOf(b.gs[0].cat)||'';return `<div class="sheet a4"><div class="sh"><span class="tt"><b>${esc(clName()+' · '+cBaseL(b.c))}</b><small>${esc([fmtDate(r.date),cCatsL(b)].filter(Boolean).join(' · '))}</small></span></div><div class="bd">
-  <div class="csub" style="margin-top:0"><span class="cst" style="margin:0;color:#151515;white-space:nowrap;flex:none"><b>Startzeit:</b> ${pl?esc(pl):'<span class="csline"></span>'}</span><span class="cstr"><span>Strecke:</span><span>${[...new Set(b.gs.map(g=>lapL(lapOf(r,g.cat))))].map(esc).join('<br>')}</span></span></div>
+function cBlankHtml(r,b){const pl=planOf(b.gs[0].cat)||'';return `<div class="sheet a4"><div class="sh"><span class="tt"><b>${esc(clName()+' · '+fmtDate(r.date))}</b><small>${esc([cBaseL(b.c),cCatsL(b)].filter(Boolean).join(' · '))}</small></span></div><div class="bd">
+  <div class="csub" style="margin-top:0"><span class="cst" style="margin:0;color:#151515;white-space:nowrap;flex:none"><b>Startzeit:</b> ${pl?esc(pl):'<span class="csline"></span>'}</span></div><div class="st" style="margin:-4px 0 8px">Strecke: ${[...new Set(b.gs.map(g=>lapL(lapOf(r,g.cat))))].map(esc).join(' · ')}</div>
   <table class="cbt"><thead><tr><th style="width:18%">Bib</th><th style="width:34%">Zeit</th><th>Name</th></tr></thead><tbody>${'<tr><td></td><td class="bx"></td><td class="bx"></td></tr>'.repeat(24)}</tbody></table>
-  <div class="ft"><span>${esc(clName())}</span><span></span></div></div></div>`}
+  <div class="ft"><span></span><span></span></div></div></div>`}
 function vCSheets(){const e=clEmpty();if(e)return e;const r=clRace();const B=cBlk(r);const L=cSelB(B);const BC=clCatBlocks(r),BS=clBlocks(r);
   const same=a=>a.length===csel.size&&a.every(b=>csel.has(b.c));
   const seg=(m,BB,lbl)=>{const act=(m==='b')===cblank;return `<div class="seg" role="group" aria-label="${lbl}">${[['call','Alle',act&&same(BB),''],...BB.map(b=>['cone',b.lb,act&&csel.size===1&&csel.has(b.c),b.c])].map(([a,l,on,c])=>`<button type="button" data-cact="${a}" data-m="${m}"${c?` data-c="${esc(c)}"`:''} aria-pressed="${on}">${esc(l)}</button>`).join('')}</div>`};
@@ -12030,17 +12030,17 @@ function clBlankPdf(r,sel){
   const W=210,H=297,M=14;const B=clBlocks(r).filter(b=>!sel||sel.has(b.c));
   const cols=[['Bib',32],['Zeit',62],['Name',88]];const xs=[];cols.reduce((x,c,i)=>(xs[i]=x,x+c[1]),M);
   B.forEach((b,bi)=>{if(bi)doc.addPage();
-    doc.setFillColor(47,109,179);doc.rect(0,0,W,24,'F');
-    doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(clName()+' · '+cBaseL(b.c),M,11.5);
-    doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text(fmtDate(r.date)+'  ·  '+cCatsL(b),M,18.5);
-    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text('Startzeit:',M,34);
-    const pl=planOf(b.gs[0].cat)||'';if(pl)doc.text(pl,M+24,34);else{doc.setDrawColor(60);doc.setLineWidth(.3);doc.line(M+22,34.8,M+62,34.8)}
-    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(90);const SL=[...new Set(b.gs.map(g=>lapL(lapOf(r,g.cat))))],sx=W-M-Math.max(...SL.map(t=>doc.getTextWidth(t)));doc.text('Strecke:',sx-1.5,34,{align:'right'});SL.forEach((t,i)=>doc.text(t,sx,34+i*4.6));
-    let y=46+(SL.length-1)*4.6;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(80);cols.forEach((c,i)=>doc.text(c[0],xs[i]+1.5,y));doc.setDrawColor(40);doc.setLineWidth(.4);doc.line(M,y+2,W-M,y+2);y+=2;
+    doc.setFillColor(110,160,215);doc.rect(0,0,W,24,'F');
+    doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(clName()+' · '+fmtDate(r.date),M,11.5);
+    doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text([cBaseL(b.c),cCatsL(b)].filter(Boolean).join('  ·  '),M,18.5);
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text('Startzeit:',M,32);
+    const pl=planOf(b.gs[0].cat)||'';if(pl)doc.text(pl,M+24,32);else{doc.setDrawColor(60);doc.setLineWidth(.3);doc.line(M+22,32.8,M+62,32.8)}
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110);doc.text('Strecke: '+[...new Set(b.gs.map(g=>lapL(lapOf(r,g.cat))))].join(' · '),M,37);
+    let y=45;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(80);cols.forEach((c,i)=>doc.text(c[0],xs[i]+1.5,y));doc.setDrawColor(40);doc.setLineWidth(.4);doc.line(M,y+2,W-M,y+2);y+=2;
     doc.setDrawColor(200);doc.setLineWidth(.2);
-    while(y+10<=H-14){y+=10;doc.line(M,y,W-M,y);[xs[1],xs[2]].forEach(x=>doc.line(x,y-10,x,y))}});
+    while(y+10<=H-12){y+=10;doc.line(M,y,W-M,y);[xs[1],xs[2]].forEach(x=>doc.line(x,y-10,x,y))}});
   if(!B.length){doc.text('Keine Kategorie gewählt.',M,20)}
-  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(140);doc.text(clName()+'  ·  erstellt '+fmtDate(todayStr())+', '+new Date().toTimeString().slice(0,5)+' Uhr',M,H-8);doc.text('Seite '+i+' / '+n,W-M,H-8,{align:'right'})}
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(140);doc.text('Seite '+i+' / '+n,W-M,H-8,{align:'right'})}
   return doc.output('arraybuffer');
 }
 function clSheetPdf(r,sel){
@@ -12049,7 +12049,7 @@ function clSheetPdf(r,sel){
   const cols=[['Bib',12],['Name',76],['JG',16],['Ziel',39],['Zeit',39]];
   const xs=[];cols.reduce((x,c,i)=>(xs[i]=x,x+c[1]),M);let y=0;
   const baseL=c=>c==='Erw'?'Erwachsene':c==='Pl'?'Plausch':c;
-  const top=(c,pl)=>{doc.setFillColor(47,109,179);doc.rect(0,0,W,24,'F');
+  const top=(c,pl)=>{doc.setFillColor(110,160,215);doc.rect(0,0,W,24,'F');
     doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(clName()+' · '+cBaseL(c),M,11.5);
     doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text([fmtDate(r.date),cCatsL(B.find(x=>x.c===c)||{cat:1})].filter(Boolean).join('  ·  '),M,18.5);
     doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text('Startzeit:',M,34);
@@ -12249,7 +12249,7 @@ function vCRes(){const e=clEmpty();if(e)return e;const r=clRace();const all=clRa
     return `<div class="cfgrid" role="group" aria-label="Kategorie" style="grid-template-columns:auto repeat(${ages.length},minmax(0,1fr))"><button type="button" data-cfilt="" aria-pressed="${f===''}" style="grid-row:1 / span 2;grid-column:1">Alle</button>${ages.map((a,i)=>btn(a+'-w',1,i+2)+btn(a+'-m',2,i+2)).join('')}</div>`})()}
   ${(()=>{const t=clStats(r,clRankA(r));return `<div class="cstat">${r.tech?`<span>Stil <b>${esc(TECH[r.tech])}</b></span>`:''}<span>Gemeldet <b>${t.g}</b></span><span>Rangiert <b>${t.k}</b></span></div>`})()}
   ${CM.length?`<div class="champbox">${CM.map(o=>`<div><span class="cbl">🏆 ${champ(o)} ${r.date.slice(0,4)}</span><b>${esc(o.p.vorname+' '+o.p.name)}</b></div>`).join('')}</div>`:''}
-  <div style="display:grid;gap:26px">${R.map(g=>`<div><h3 class="rch" style="margin:0 0 6px">${esc(catL(g.cat))} <span class="st">${esc(lapL(lapOf(r,g.cat)))}</span></h3><div class="scroll"><table class="crt" style="table-layout:fixed;width:100%;min-width:560px"><thead><tr><th class="n c1" style="width:4em">Rang</th><th class="c2" style="width:4em">Bib</th><th>Name</th><th class="cv">Vorname</th><th class="n cj" style="width:5em">JG</th><th class="n c6" style="width:7em">Zeit</th><th class="n c7" style="width:7em"><span class="lgl">Rückstand</span><span class="sml">+</span></th>${r.locked?'':'<th class="c8" style="width:3.8em"></th>'}</tr></thead><tbody>${g.L.map(o=>`<tr${o.p.ex?' class="exrow"':''}${o.t==null?' style="color:var(--mute)"':''}><td class="n">${o.rank&&o.rank<=3?`<span class="medal m${o.rank}">${o.rank}</span>`:`<b>${o.rank?o.rank+'.':''}</b>`}</td><td>${o.nr}</td><td><b>${esc(o.p.name)}</b><wbr>${o.p.ex?'<sup class="bsp">Bsp</sup>':''}<span class="cm"> ${esc(o.p.vorname)}</span></td><td class="cv">${esc(o.p.vorname)}</td><td class="n cj">${esc(o.p.jg)}</td><td class="n"><b>${o.t==null?(o.dnf?'Aufg.':'–'):esc(fmtRun(o.t))}</b></td><td class="n">${esc(gapL(o.gap))}</td>${r.locked?'':`<td><button class="icon" data-cact="editres" data-id="${esc(o.p.id)}" aria-label="Bearbeiten" title="Bearbeiten">${PEN}</button></td>`}</tr>${champ(o)?`<tr class="champrow"><td></td><td></td><td colspan="${r.locked?5:6}"><span class="champ"><span class="tro">🏆</span>${champ(o)} ${esc(clRace()?.date?.slice(0,4)||'')}</span></td></tr>`:''}`).join('')}</tbody></table></div></div>`).join('')}</div>`}
+  <div style="display:grid;gap:26px">${R.map(g=>`<div><h3 class="rch" style="margin:0 0 6px">${esc(catL(g.cat))} <span class="st">${esc(lapL(lapOf(r,g.cat)))}</span></h3><div class="scroll"><table class="crt" style="table-layout:fixed;width:100%;min-width:560px"><thead><tr><th class="n c1" style="width:4em">Rang</th><th class="c2" style="width:4em">Bib</th><th>Name</th><th class="cv">Vorname</th><th class="n cj" style="width:5em">JG</th><th class="n c6" style="width:7em">Zeit</th><th class="n c7" style="width:7em"><span class="lgl">Rückstand</span><span class="sml">+</span></th>${r.locked?'':'<th class="c8" style="width:3.8em"></th>'}</tr></thead><tbody>${g.L.map(o=>`<tr${o.p.ex?' class="exrow"':''}${o.t==null?' style="color:var(--mute)"':''}><td class="n">${o.rank&&o.rank<=3?`<span class="medal m${o.rank}">${o.rank}</span>`:`<b>${o.rank?o.rank+'.':''}</b>`}</td><td>${o.nr}</td><td><b>${esc(o.p.name)}</b><wbr>${o.p.ex?'<sup class="bsp">Bsp</sup>':''}<span class="cm"> ${esc(o.p.vorname)}</span></td><td class="cv">${esc(o.p.vorname)}</td><td class="n cj">${esc(o.p.jg)}</td><td class="n"><b>${o.t==null?(o.dnf?'Aufg.':'–'):esc(fmtRun(o.t))}</b></td><td class="n">${esc(gapL(o.gap))}</td>${r.locked?'':`<td><button class="icon" data-cact="editres" data-id="${esc(o.p.id)}" aria-label="Bearbeiten" title="Bearbeiten">${PEN}</button></td>`}</tr>${champ(o)?`<tr class="champrow"><td></td><td></td><td style="overflow:visible;white-space:nowrap"><span class="champ"><span class="tro">🏆</span>${champ(o)} ${esc(clRace()?.date?.slice(0,4)||'')}</span></td><td class="cv"></td><td class="cj"></td><td></td><td></td>${r.locked?'':'<td></td>'}</tr>`:''}`).join('')}</tbody></table></div></div>`).join('')}</div>`}
 const catS=k=>{const [c,x]=k.split('-');if(c==='Erw')return x==='w'?'D':'H';if(c==='Pl')return 'Pl '+(x==='w'?'D':'H');return c+' '+(x==='w'?'M':'K')};
 const fmtC=x=>fmtRun(x);
 const gapC=x=>{if(x==null)return '-';const m=Math.floor(x/60),r=x-m*60;return pad(m)+':'+(r<9.95?'0':'')+r.toFixed(1)};
