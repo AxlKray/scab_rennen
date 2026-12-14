@@ -2,7 +2,7 @@
  "app": "jotest",
  "kind": "jo",
  "v": 1,
- "saved": "2026-12-12T12:54:33.897Z",
+ "saved": "2026-12-14T18:11:58.621Z",
  "kids": {
   "k1vkctt3": {
    "id": "k1vkctt3",
@@ -207,57 +207,57 @@
   }
  },
  "tests": {
-  "y43vgc": {
-   "id": "y43vgc",
+  "6yhwbx": {
+   "id": "6yhwbx",
    "date": "2023-06-17",
    "weather": "sonnig, 20 °C",
    "place": "Schule Ried",
    "ex": true
   },
-  "m1p39r": {
-   "id": "m1p39r",
+  "krp26h": {
+   "id": "krp26h",
    "date": "2023-09-16",
    "weather": "bewölkt, 12 °C",
    "place": "Schule Ried",
    "ex": true
   },
-  "6xjr3t": {
-   "id": "6xjr3t",
+  "juyrsb": {
+   "id": "juyrsb",
    "date": "2024-06-15",
    "weather": "sonnig, 24 °C",
    "place": "Schule Ried",
    "ex": true
   },
-  "37s9ji": {
-   "id": "37s9ji",
+  "pqgnh0": {
+   "id": "pqgnh0",
    "date": "2024-09-21",
    "weather": "Nebel, 9 °C",
    "place": "Schule Ried",
    "ex": true
   },
-  "wp4n2y": {
-   "id": "wp4n2y",
+  "o0s10b": {
+   "id": "o0s10b",
    "date": "2025-06-14",
    "weather": "sonnig, 22 °C",
    "place": "Schule Ried",
    "ex": true
   },
-  "a0k4m9": {
-   "id": "a0k4m9",
+  "4py8aq": {
+   "id": "4py8aq",
    "date": "2025-09-20",
    "weather": "bewölkt, 14 °C",
    "place": "Schule Ried",
    "ex": true
   },
-  "1twi5b": {
-   "id": "1twi5b",
+  "5te40k": {
+   "id": "5te40k",
    "date": "2026-06-13",
    "weather": "sonnig, heiss",
    "place": "Schule Ried",
    "ex": true
   },
-  "my0hrg": {
-   "id": "my0hrg",
+  "3s3zb2": {
+   "id": "3s3zb2",
    "date": "2026-09-19",
    "weather": "leichter Regen, 11 °C",
    "place": "Schule Ried",
@@ -265,9 +265,9 @@
   }
  },
  "results": {
-  "6xjr3t_k1vkctt3": {
-   "id": "6xjr3t_k1vkctt3",
-   "test": "6xjr3t",
+  "juyrsb_k1vkctt3": {
+   "id": "juyrsb_k1vkctt3",
+   "test": "juyrsb",
    "kid": "k1vkctt3",
    "v": {
     "hock": 10.05,
@@ -276,14 +276,14 @@
     "liege": 75,
     "seil": 136,
     "sprint": 12.59,
-    "berg": 17.25
+    "berg": 18.04
    },
    "bc": "gross",
    "ex": true
   },
-  "37s9ji_k1vkctt3": {
-   "id": "37s9ji_k1vkctt3",
-   "test": "37s9ji",
+  "pqgnh0_k1vkctt3": {
+   "id": "pqgnh0_k1vkctt3",
+   "test": "pqgnh0",
    "kid": "k1vkctt3",
    "v": {
     "hock": 9.93,
@@ -292,14 +292,14 @@
     "liege": 75,
     "seil": 143,
     "sprint": 12.61,
-    "berg": 18
+    "berg": 18.86
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k1vkctt3": {
-   "id": "wp4n2y_k1vkctt3",
-   "test": "wp4n2y",
+  "o0s10b_k1vkctt3": {
+   "id": "o0s10b_k1vkctt3",
+   "test": "o0s10b",
    "kid": "k1vkctt3",
    "v": {
     "hock": 10.2,
@@ -313,9 +313,9 @@
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k1vkctt3": {
-   "id": "a0k4m9_k1vkctt3",
-   "test": "a0k4m9",
+  "4py8aq_k1vkctt3": {
+   "id": "4py8aq_k1vkctt3",
+   "test": "4py8aq",
    "kid": "k1vkctt3",
    "v": {
     "hock": 9.51,
@@ -329,9 +329,9 @@
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k1vkctt3": {
-   "id": "1twi5b_k1vkctt3",
-   "test": "1twi5b",
+  "5te40k_k1vkctt3": {
+   "id": "5te40k_k1vkctt3",
+   "test": "5te40k",
    "kid": "k1vkctt3",
    "v": {
     "hock": 10.9,
@@ -340,14 +340,14 @@
     "liege": 83,
     "seil": 144,
     "sprint": 11.79,
-    "berg": 16.82
+    "berg": 16.14
    },
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k1vkctt3": {
-   "id": "my0hrg_k1vkctt3",
-   "test": "my0hrg",
+  "3s3zb2_k1vkctt3": {
+   "id": "3s3zb2_k1vkctt3",
+   "test": "3s3zb2",
    "kid": "k1vkctt3",
    "v": {
     "hock": 10.35,
@@ -356,14 +356,14 @@
     "liege": 80,
     "seil": 153,
     "sprint": 10.65,
-    "berg": 17.21
+    "berg": 16.49
    },
    "bc": "gross",
    "ex": true
   },
-  "y43vgc_k0y5ua2d": {
-   "id": "y43vgc_k0y5ua2d",
-   "test": "y43vgc",
+  "6yhwbx_k0y5ua2d": {
+   "id": "6yhwbx_k0y5ua2d",
+   "test": "6yhwbx",
    "kid": "k0y5ua2d",
    "v": {
     "hock": 9.7,
@@ -372,14 +372,14 @@
     "liege": 70,
     "seil": 145,
     "sprint": 12.98,
-    "berg": 18
+    "berg": 19.92
    },
    "bc": "gross",
    "ex": true
   },
-  "m1p39r_k0y5ua2d": {
-   "id": "m1p39r_k0y5ua2d",
-   "test": "m1p39r",
+  "krp26h_k0y5ua2d": {
+   "id": "krp26h_k0y5ua2d",
+   "test": "krp26h",
    "kid": "k0y5ua2d",
    "v": {
     "hock": 9.49,
@@ -388,14 +388,14 @@
     "liege": 74,
     "seil": 132,
     "sprint": 12.17,
-    "berg": 18.03
+    "berg": 19.96
    },
    "bc": "gross",
    "ex": true
   },
-  "6xjr3t_k0y5ua2d": {
-   "id": "6xjr3t_k0y5ua2d",
-   "test": "6xjr3t",
+  "juyrsb_k0y5ua2d": {
+   "id": "juyrsb_k0y5ua2d",
+   "test": "juyrsb",
    "kid": "k0y5ua2d",
    "v": {
     "hock": 9.88,
@@ -404,14 +404,14 @@
     "liege": 77,
     "seil": 146,
     "sprint": 12.03,
-    "berg": 15.93
+    "berg": 16.64
    },
    "bc": "gross",
    "ex": true
   },
-  "37s9ji_k0y5ua2d": {
-   "id": "37s9ji_k0y5ua2d",
-   "test": "37s9ji",
+  "pqgnh0_k0y5ua2d": {
+   "id": "pqgnh0_k0y5ua2d",
+   "test": "pqgnh0",
    "kid": "k0y5ua2d",
    "v": {
     "hock": 10.11,
@@ -420,14 +420,14 @@
     "liege": 79,
     "seil": 145,
     "sprint": 11.46,
-    "berg": 16.25
+    "berg": 16.99
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k0y5ua2d": {
-   "id": "wp4n2y_k0y5ua2d",
-   "test": "wp4n2y",
+  "o0s10b_k0y5ua2d": {
+   "id": "o0s10b_k0y5ua2d",
+   "test": "o0s10b",
    "kid": "k0y5ua2d",
    "v": {
     "hock": 11.15,
@@ -441,9 +441,9 @@
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k0y5ua2d": {
-   "id": "a0k4m9_k0y5ua2d",
-   "test": "a0k4m9",
+  "4py8aq_k0y5ua2d": {
+   "id": "4py8aq_k0y5ua2d",
+   "test": "4py8aq",
    "kid": "k0y5ua2d",
    "v": {
     "hock": 10.47,
@@ -457,9 +457,9 @@
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k0y5ua2d": {
-   "id": "1twi5b_k0y5ua2d",
-   "test": "1twi5b",
+  "5te40k_k0y5ua2d": {
+   "id": "5te40k_k0y5ua2d",
+   "test": "5te40k",
    "kid": "k0y5ua2d",
    "v": {
     "hock": 10.49,
@@ -468,14 +468,14 @@
     "liege": 81,
     "seil": 159,
     "sprint": 11.13,
-    "berg": 15.53
+    "berg": 14.91
    },
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k0y5ua2d": {
-   "id": "my0hrg_k0y5ua2d",
-   "test": "my0hrg",
+  "3s3zb2_k0y5ua2d": {
+   "id": "3s3zb2_k0y5ua2d",
+   "test": "3s3zb2",
    "kid": "k0y5ua2d",
    "v": {
     "hock": 11.21,
@@ -484,14 +484,14 @@
     "liege": 89,
     "seil": 166,
     "sprint": 10.03,
-    "berg": 14.55
+    "berg": 14
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k130yv5h": {
-   "id": "wp4n2y_k130yv5h",
-   "test": "wp4n2y",
+  "o0s10b_k130yv5h": {
+   "id": "o0s10b_k130yv5h",
+   "test": "o0s10b",
    "kid": "k130yv5h",
    "v": {
     "hock": 11.25,
@@ -505,9 +505,9 @@
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k130yv5h": {
-   "id": "a0k4m9_k130yv5h",
-   "test": "a0k4m9",
+  "4py8aq_k130yv5h": {
+   "id": "4py8aq_k130yv5h",
+   "test": "4py8aq",
    "kid": "k130yv5h",
    "v": {
     "hock": 12.09,
@@ -521,9 +521,9 @@
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k130yv5h": {
-   "id": "1twi5b_k130yv5h",
-   "test": "1twi5b",
+  "5te40k_k130yv5h": {
+   "id": "5te40k_k130yv5h",
+   "test": "5te40k",
    "kid": "k130yv5h",
    "v": {
     "hock": 12.72,
@@ -532,14 +532,14 @@
     "liege": 87,
     "seil": 182,
     "sprint": 9.47,
-    "berg": 13.29
+    "berg": 12.79
    },
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k130yv5h": {
-   "id": "my0hrg_k130yv5h",
-   "test": "my0hrg",
+  "3s3zb2_k130yv5h": {
+   "id": "3s3zb2_k130yv5h",
+   "test": "3s3zb2",
    "kid": "k130yv5h",
    "v": {
     "hock": 11.47,
@@ -548,14 +548,14 @@
     "liege": 99,
     "seil": 175,
     "sprint": 9.33,
-    "berg": 14.31
+    "berg": 13.73
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k0625uwj": {
-   "id": "wp4n2y_k0625uwj",
-   "test": "wp4n2y",
+  "o0s10b_k0625uwj": {
+   "id": "o0s10b_k0625uwj",
+   "test": "o0s10b",
    "kid": "k0625uwj",
    "v": {
     "hock": 10,
@@ -569,9 +569,9 @@
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k0625uwj": {
-   "id": "a0k4m9_k0625uwj",
-   "test": "a0k4m9",
+  "4py8aq_k0625uwj": {
+   "id": "4py8aq_k0625uwj",
+   "test": "4py8aq",
    "kid": "k0625uwj",
    "v": {
     "hock": 9.86,
@@ -585,9 +585,9 @@
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k1gvl8qh": {
-   "id": "wp4n2y_k1gvl8qh",
-   "test": "wp4n2y",
+  "o0s10b_k1gvl8qh": {
+   "id": "o0s10b_k1gvl8qh",
+   "test": "o0s10b",
    "kid": "k1gvl8qh",
    "v": {
     "hock": 12.16,
@@ -596,14 +596,14 @@
     "liege": 92,
     "seil": 163,
     "sprint": 10.43,
-    "berg": 14.2
+    "berg": 14.83
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k0f9ah9y": {
-   "id": "wp4n2y_k0f9ah9y",
-   "test": "wp4n2y",
+  "o0s10b_k0f9ah9y": {
+   "id": "o0s10b_k0f9ah9y",
+   "test": "o0s10b",
    "kid": "k0f9ah9y",
    "v": {
     "hock": 11.42,
@@ -612,14 +612,14 @@
     "liege": 93,
     "seil": 166,
     "sprint": 10.28,
-    "berg": 14.4
+    "berg": 15.06
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k0f9ah9y": {
-   "id": "a0k4m9_k0f9ah9y",
-   "test": "a0k4m9",
+  "4py8aq_k0f9ah9y": {
+   "id": "4py8aq_k0f9ah9y",
+   "test": "4py8aq",
    "kid": "k0f9ah9y",
    "v": {
     "hock": 12.07,
@@ -628,14 +628,14 @@
     "liege": 88,
     "seil": 160,
     "sprint": 10.23,
-    "berg": 13.6
+    "berg": 14.18
    },
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k0f9ah9y": {
-   "id": "1twi5b_k0f9ah9y",
-   "test": "1twi5b",
+  "5te40k_k0f9ah9y": {
+   "id": "5te40k_k0f9ah9y",
+   "test": "5te40k",
    "kid": "k0f9ah9y",
    "v": {
     "hock": 12.88,
@@ -649,9 +649,9 @@
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k0f9ah9y": {
-   "id": "my0hrg_k0f9ah9y",
-   "test": "my0hrg",
+  "3s3zb2_k0f9ah9y": {
+   "id": "3s3zb2_k0f9ah9y",
+   "test": "3s3zb2",
    "kid": "k0f9ah9y",
    "v": {
     "hock": 12.2,
@@ -665,9 +665,9 @@
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k00s8srm": {
-   "id": "wp4n2y_k00s8srm",
-   "test": "wp4n2y",
+  "o0s10b_k00s8srm": {
+   "id": "o0s10b_k00s8srm",
+   "test": "o0s10b",
    "kid": "k00s8srm",
    "v": {
     "hock": 10.27,
@@ -676,14 +676,14 @@
     "liege": 77,
     "seil": 148,
     "sprint": 11.84,
-    "berg": 16.33
+    "berg": 17.06
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k00s8srm": {
-   "id": "a0k4m9_k00s8srm",
-   "test": "a0k4m9",
+  "4py8aq_k00s8srm": {
+   "id": "4py8aq_k00s8srm",
+   "test": "4py8aq",
    "kid": "k00s8srm",
    "v": {
     "hock": 9.48,
@@ -692,14 +692,14 @@
     "liege": 74,
     "seil": 149,
     "sprint": 11.84,
-    "berg": 17.35
+    "berg": 18.18
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k1h6ouoc": {
-   "id": "wp4n2y_k1h6ouoc",
-   "test": "wp4n2y",
+  "o0s10b_k1h6ouoc": {
+   "id": "o0s10b_k1h6ouoc",
+   "test": "o0s10b",
    "kid": "k1h6ouoc",
    "v": {
     "hock": 10.99,
@@ -708,14 +708,14 @@
     "liege": 89,
     "seil": 167,
     "sprint": 9.94,
-    "berg": 14.9
+    "berg": 15.58
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k1h6ouoc": {
-   "id": "a0k4m9_k1h6ouoc",
-   "test": "a0k4m9",
+  "4py8aq_k1h6ouoc": {
+   "id": "4py8aq_k1h6ouoc",
+   "test": "4py8aq",
    "kid": "k1h6ouoc",
    "v": {
     "hock": 11.91,
@@ -724,14 +724,14 @@
     "liege": 87,
     "seil": 165,
     "sprint": 9.86,
-    "berg": 16.15
+    "berg": 16.94
    },
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k1h6ouoc": {
-   "id": "1twi5b_k1h6ouoc",
-   "test": "1twi5b",
+  "5te40k_k1h6ouoc": {
+   "id": "5te40k_k1h6ouoc",
+   "test": "5te40k",
    "kid": "k1h6ouoc",
    "v": {
     "hock": 11.04,
@@ -745,9 +745,9 @@
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k1h6ouoc": {
-   "id": "my0hrg_k1h6ouoc",
-   "test": "my0hrg",
+  "3s3zb2_k1h6ouoc": {
+   "id": "3s3zb2_k1h6ouoc",
+   "test": "3s3zb2",
    "kid": "k1h6ouoc",
    "v": {
     "hock": 11.23,
@@ -761,9 +761,9 @@
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k1cduj2u": {
-   "id": "wp4n2y_k1cduj2u",
-   "test": "wp4n2y",
+  "o0s10b_k1cduj2u": {
+   "id": "o0s10b_k1cduj2u",
+   "test": "o0s10b",
    "kid": "k1cduj2u",
    "v": {
     "hock": 10.85,
@@ -772,14 +772,14 @@
     "liege": 80,
     "seil": 142,
     "sprint": 11.43,
-    "berg": 15.36
+    "berg": 16.04
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k1cduj2u": {
-   "id": "a0k4m9_k1cduj2u",
-   "test": "a0k4m9",
+  "4py8aq_k1cduj2u": {
+   "id": "4py8aq_k1cduj2u",
+   "test": "4py8aq",
    "kid": "k1cduj2u",
    "v": {
     "hock": 11.39,
@@ -788,14 +788,14 @@
     "liege": 82,
     "seil": 145,
     "sprint": 11.35,
-    "berg": 15.64
+    "berg": 16.34
    },
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k1cduj2u": {
-   "id": "1twi5b_k1cduj2u",
-   "test": "1twi5b",
+  "5te40k_k1cduj2u": {
+   "id": "5te40k_k1cduj2u",
+   "test": "5te40k",
    "kid": "k1cduj2u",
    "v": {
     "hock": 10.58,
@@ -809,9 +809,9 @@
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k1cduj2u": {
-   "id": "my0hrg_k1cduj2u",
-   "test": "my0hrg",
+  "3s3zb2_k1cduj2u": {
+   "id": "3s3zb2_k1cduj2u",
+   "test": "3s3zb2",
    "kid": "k1cduj2u",
    "v": {
     "hock": 10.55,
@@ -825,9 +825,9 @@
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k1ln7g9w": {
-   "id": "wp4n2y_k1ln7g9w",
-   "test": "wp4n2y",
+  "o0s10b_k1ln7g9w": {
+   "id": "o0s10b_k1ln7g9w",
+   "test": "o0s10b",
    "kid": "k1ln7g9w",
    "v": {
     "hock": 11.03,
@@ -841,9 +841,9 @@
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k1ln7g9w": {
-   "id": "1twi5b_k1ln7g9w",
-   "test": "1twi5b",
+  "5te40k_k1ln7g9w": {
+   "id": "5te40k_k1ln7g9w",
+   "test": "5te40k",
    "kid": "k1ln7g9w",
    "v": {
     "hock": 11.12,
@@ -852,14 +852,14 @@
     "liege": 82,
     "seil": 155,
     "sprint": 10.71,
-    "berg": 15.44
+    "berg": 14.83
    },
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k1ln7g9w": {
-   "id": "my0hrg_k1ln7g9w",
-   "test": "my0hrg",
+  "3s3zb2_k1ln7g9w": {
+   "id": "3s3zb2_k1ln7g9w",
+   "test": "3s3zb2",
    "kid": "k1ln7g9w",
    "v": {
     "hock": 11.3,
@@ -868,14 +868,14 @@
     "liege": 86,
     "seil": 164,
     "sprint": 10.16,
-    "berg": 14.53
+    "berg": 13.98
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k02xgwxj": {
-   "id": "wp4n2y_k02xgwxj",
-   "test": "wp4n2y",
+  "o0s10b_k02xgwxj": {
+   "id": "o0s10b_k02xgwxj",
+   "test": "o0s10b",
    "kid": "k02xgwxj",
    "v": {
     "hock": 10.35,
@@ -884,14 +884,14 @@
     "liege": 78,
     "seil": 139,
     "sprint": 11.51,
-    "berg": 15.52
+    "berg": 16.99
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k02xgwxj": {
-   "id": "a0k4m9_k02xgwxj",
-   "test": "a0k4m9",
+  "4py8aq_k02xgwxj": {
+   "id": "4py8aq_k02xgwxj",
+   "test": "4py8aq",
    "kid": "k02xgwxj",
    "v": {
     "hock": 10.77,
@@ -900,14 +900,14 @@
     "liege": 83,
     "seil": 143,
     "sprint": 11.56,
-    "berg": 15.55
+    "berg": 17.02
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k03ymx8z": {
-   "id": "wp4n2y_k03ymx8z",
-   "test": "wp4n2y",
+  "o0s10b_k03ymx8z": {
+   "id": "o0s10b_k03ymx8z",
+   "test": "o0s10b",
    "kid": "k03ymx8z",
    "v": {
     "hock": 10.23,
@@ -916,14 +916,14 @@
     "liege": 76,
     "seil": 138,
     "sprint": 12.16,
-    "berg": 16.67
+    "berg": 18.25
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k03ymx8z": {
-   "id": "a0k4m9_k03ymx8z",
-   "test": "a0k4m9",
+  "4py8aq_k03ymx8z": {
+   "id": "4py8aq_k03ymx8z",
+   "test": "4py8aq",
    "kid": "k03ymx8z",
    "v": {
     "hock": 9.85,
@@ -932,14 +932,14 @@
     "liege": 77,
     "seil": 138,
     "sprint": 12.12,
-    "berg": 18.17
+    "berg": 20.06
    },
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k03ymx8z": {
-   "id": "my0hrg_k03ymx8z",
-   "test": "my0hrg",
+  "3s3zb2_k03ymx8z": {
+   "id": "3s3zb2_k03ymx8z",
+   "test": "3s3zb2",
    "kid": "k03ymx8z",
    "v": {
     "hock": 10.32,
@@ -948,14 +948,14 @@
     "liege": 81,
     "seil": 142,
     "sprint": 11.16,
-    "berg": 15.83
+    "berg": 16.5
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k0zk79il": {
-   "id": "wp4n2y_k0zk79il",
-   "test": "wp4n2y",
+  "o0s10b_k0zk79il": {
+   "id": "o0s10b_k0zk79il",
+   "test": "o0s10b",
    "kid": "k0zk79il",
    "v": {
     "hock": 9.42,
@@ -964,14 +964,14 @@
     "liege": 70,
     "seil": 136,
     "sprint": 12.91,
-    "berg": 17.04
+    "berg": 18.7
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k0zk79il": {
-   "id": "a0k4m9_k0zk79il",
-   "test": "a0k4m9",
+  "4py8aq_k0zk79il": {
+   "id": "4py8aq_k0zk79il",
+   "test": "4py8aq",
    "kid": "k0zk79il",
    "v": {
     "hock": 10.33,
@@ -980,14 +980,14 @@
     "liege": 79,
     "seil": 143,
     "sprint": 12.48,
-    "berg": 18.31
+    "berg": 20.24
    },
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k0zk79il": {
-   "id": "1twi5b_k0zk79il",
-   "test": "1twi5b",
+  "5te40k_k0zk79il": {
+   "id": "5te40k_k0zk79il",
+   "test": "5te40k",
    "kid": "k0zk79il",
    "v": {
     "hock": 10.3,
@@ -996,14 +996,14 @@
     "liege": 78,
     "seil": 149,
     "sprint": 12.12,
-    "berg": 17.14
+    "berg": 17.93
    },
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k0zk79il": {
-   "id": "my0hrg_k0zk79il",
-   "test": "my0hrg",
+  "3s3zb2_k0zk79il": {
+   "id": "3s3zb2_k0zk79il",
+   "test": "3s3zb2",
    "kid": "k0zk79il",
    "v": {
     "hock": 10.52,
@@ -1012,14 +1012,14 @@
     "liege": 79,
     "seil": 151,
     "sprint": 11.1,
-    "berg": 16.08
+    "berg": 16.78
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k0o2h6vv": {
-   "id": "wp4n2y_k0o2h6vv",
-   "test": "wp4n2y",
+  "o0s10b_k0o2h6vv": {
+   "id": "o0s10b_k0o2h6vv",
+   "test": "o0s10b",
    "kid": "k0o2h6vv",
    "v": {
     "hock": 10.09,
@@ -1028,14 +1028,14 @@
     "liege": 79,
     "seil": 154,
     "sprint": 11.3,
-    "berg": 16.5
+    "berg": 18.22
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k0o2h6vv": {
-   "id": "a0k4m9_k0o2h6vv",
-   "test": "a0k4m9",
+  "4py8aq_k0o2h6vv": {
+   "id": "4py8aq_k0o2h6vv",
+   "test": "4py8aq",
    "kid": "k0o2h6vv",
    "v": {
     "hock": 10.99,
@@ -1044,14 +1044,14 @@
     "liege": 80,
     "seil": 163,
     "sprint": 11.51,
-    "berg": 15.29
+    "berg": 16.75
    },
    "bc": "gross",
    "ex": true
   },
-  "1twi5b_k0o2h6vv": {
-   "id": "1twi5b_k0o2h6vv",
-   "test": "1twi5b",
+  "5te40k_k0o2h6vv": {
+   "id": "5te40k_k0o2h6vv",
+   "test": "5te40k",
    "kid": "k0o2h6vv",
    "v": {
     "hock": 11.04,
@@ -1060,14 +1060,14 @@
     "liege": 89,
     "seil": 151,
     "sprint": 9.86,
-    "berg": 15.16
+    "berg": 15.85
    },
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k0o2h6vv": {
-   "id": "my0hrg_k0o2h6vv",
-   "test": "my0hrg",
+  "3s3zb2_k0o2h6vv": {
+   "id": "3s3zb2_k0o2h6vv",
+   "test": "3s3zb2",
    "kid": "k0o2h6vv",
    "v": {
     "hock": 11.78,
@@ -1076,14 +1076,14 @@
     "liege": 90,
     "seil": 166,
     "sprint": 9.79,
-    "berg": 14.33
+    "berg": 14.94
    },
    "bc": "gross",
    "ex": true
   },
-  "wp4n2y_k1j3kc45": {
-   "id": "wp4n2y_k1j3kc45",
-   "test": "wp4n2y",
+  "o0s10b_k1j3kc45": {
+   "id": "o0s10b_k1j3kc45",
+   "test": "o0s10b",
    "kid": "k1j3kc45",
    "v": {
     "hock": 9.9,
@@ -1092,14 +1092,14 @@
     "liege": 78,
     "seil": 146,
     "sprint": 12.99,
-    "berg": 11.68
+    "berg": 21.02
    },
    "bc": "klein",
    "ex": true
   },
-  "a0k4m9_k1j3kc45": {
-   "id": "a0k4m9_k1j3kc45",
-   "test": "a0k4m9",
+  "4py8aq_k1j3kc45": {
+   "id": "4py8aq_k1j3kc45",
+   "test": "4py8aq",
    "kid": "k1j3kc45",
    "v": {
     "hock": 9.36,
@@ -1108,14 +1108,14 @@
     "liege": 79,
     "seil": 134,
     "sprint": 12.57,
-    "berg": 11.63
+    "berg": 20.93
    },
    "bc": "klein",
    "ex": true
   },
-  "1twi5b_k1j3kc45": {
-   "id": "1twi5b_k1j3kc45",
-   "test": "1twi5b",
+  "5te40k_k1j3kc45": {
+   "id": "5te40k_k1j3kc45",
+   "test": "5te40k",
    "kid": "k1j3kc45",
    "v": {
     "hock": 10,
@@ -1124,14 +1124,14 @@
     "liege": 75,
     "seil": 143,
     "sprint": 12.07,
-    "berg": 11.16
+    "berg": 18.89
    },
    "bc": "klein",
    "ex": true
   },
-  "my0hrg_k1j3kc45": {
-   "id": "my0hrg_k1j3kc45",
-   "test": "my0hrg",
+  "3s3zb2_k1j3kc45": {
+   "id": "3s3zb2_k1j3kc45",
+   "test": "3s3zb2",
    "kid": "k1j3kc45",
    "v": {
     "hock": 9.51,
@@ -1140,14 +1140,14 @@
     "liege": 77,
     "seil": 151,
     "sprint": 11.15,
-    "berg": 10.35
+    "berg": 17.4
    },
    "bc": "klein",
    "ex": true
   },
-  "wp4n2y_k1sx98zw": {
-   "id": "wp4n2y_k1sx98zw",
-   "test": "wp4n2y",
+  "o0s10b_k1sx98zw": {
+   "id": "o0s10b_k1sx98zw",
+   "test": "o0s10b",
    "kid": "k1sx98zw",
    "v": {
     "hock": 10.47,
@@ -1156,14 +1156,14 @@
     "liege": 84,
     "seil": 162,
     "sprint": 10.63,
-    "berg": 9.74
+    "berg": 17.31
    },
    "bc": "klein",
    "ex": true
   },
-  "a0k4m9_k1sx98zw": {
-   "id": "a0k4m9_k1sx98zw",
-   "test": "a0k4m9",
+  "4py8aq_k1sx98zw": {
+   "id": "4py8aq_k1sx98zw",
+   "test": "4py8aq",
    "kid": "k1sx98zw",
    "v": {
     "hock": 11.22,
@@ -1172,14 +1172,14 @@
     "liege": 85,
     "seil": 156,
     "sprint": 10.96,
-    "berg": 9.72
+    "berg": 17.27
    },
    "bc": "klein",
    "ex": true
   },
-  "1twi5b_k1sx98zw": {
-   "id": "1twi5b_k1sx98zw",
-   "test": "1twi5b",
+  "5te40k_k1sx98zw": {
+   "id": "5te40k_k1sx98zw",
+   "test": "5te40k",
    "kid": "k1sx98zw",
    "v": {
     "hock": 10.96,
@@ -1188,14 +1188,14 @@
     "liege": 80,
     "seil": 149,
     "sprint": 10.69,
-    "berg": 15.57
+    "berg": 17.13
    },
    "bc": "gross",
    "ex": true
   },
-  "my0hrg_k1sx98zw": {
-   "id": "my0hrg_k1sx98zw",
-   "test": "my0hrg",
+  "3s3zb2_k1sx98zw": {
+   "id": "3s3zb2_k1sx98zw",
+   "test": "3s3zb2",
    "kid": "k1sx98zw",
    "v": {
     "hock": 10.78,
@@ -1204,14 +1204,14 @@
     "liege": 81,
     "seil": 149,
     "sprint": 9.91,
-    "berg": 14.35
+    "berg": 15.67
    },
    "bc": "gross",
    "ex": true
   },
-  "a0k4m9_k05s7zn3": {
-   "id": "a0k4m9_k05s7zn3",
-   "test": "a0k4m9",
+  "4py8aq_k05s7zn3": {
+   "id": "4py8aq_k05s7zn3",
+   "test": "4py8aq",
    "kid": "k05s7zn3",
    "v": {
     "hock": 9.51,
@@ -1220,14 +1220,14 @@
     "liege": 74,
     "seil": 136,
     "sprint": 13.73,
-    "berg": 10.71
+    "berg": 19.93
    },
    "bc": "klein",
    "ex": true
   },
-  "1twi5b_k05s7zn3": {
-   "id": "1twi5b_k05s7zn3",
-   "test": "1twi5b",
+  "5te40k_k05s7zn3": {
+   "id": "5te40k_k05s7zn3",
+   "test": "5te40k",
    "kid": "k05s7zn3",
    "v": {
     "hock": 9.09,
@@ -1236,14 +1236,14 @@
     "liege": 68,
     "seil": 129,
     "sprint": 11.86,
-    "berg": 10.69
+    "berg": 18.89
    },
    "bc": "klein",
    "ex": true
   },
-  "my0hrg_k05s7zn3": {
-   "id": "my0hrg_k05s7zn3",
-   "test": "my0hrg",
+  "3s3zb2_k05s7zn3": {
+   "id": "3s3zb2_k05s7zn3",
+   "test": "3s3zb2",
    "kid": "k05s7zn3",
    "v": {
     "hock": 9.25,
@@ -1252,14 +1252,14 @@
     "liege": 71,
     "seil": 136,
     "sprint": 12.52,
-    "berg": 11.36
+    "berg": 20.26
    },
    "bc": "klein",
    "ex": true
   },
-  "wp4n2y_k1mdynl0": {
-   "id": "wp4n2y_k1mdynl0",
-   "test": "wp4n2y",
+  "o0s10b_k1mdynl0": {
+   "id": "o0s10b_k1mdynl0",
+   "test": "o0s10b",
    "kid": "k1mdynl0",
    "v": {
     "hock": 11.32,
@@ -1268,14 +1268,14 @@
     "liege": 86,
     "seil": 160,
     "sprint": 10.39,
-    "berg": 9.44
+    "berg": 17.73
    },
    "bc": "klein",
    "ex": true
   },
-  "a0k4m9_k1mdynl0": {
-   "id": "a0k4m9_k1mdynl0",
-   "test": "a0k4m9",
+  "4py8aq_k1mdynl0": {
+   "id": "4py8aq_k1mdynl0",
+   "test": "4py8aq",
    "kid": "k1mdynl0",
    "v": {
     "hock": 11.59,
@@ -1284,14 +1284,14 @@
     "liege": 85,
     "seil": 150,
     "sprint": 10.21,
-    "berg": 10.21
+    "berg": 19.54
    },
    "bc": "klein",
    "ex": true
   },
-  "1twi5b_k1mdynl0": {
-   "id": "1twi5b_k1mdynl0",
-   "test": "1twi5b",
+  "5te40k_k1mdynl0": {
+   "id": "5te40k_k1mdynl0",
+   "test": "5te40k",
    "kid": "k1mdynl0",
    "v": {
     "hock": 11.79,
@@ -1300,14 +1300,14 @@
     "liege": 85,
     "seil": 167,
     "sprint": 9.91,
-    "berg": 10.01
+    "berg": 17.97
    },
    "bc": "klein",
    "ex": true
   },
-  "my0hrg_k1mdynl0": {
-   "id": "my0hrg_k1mdynl0",
-   "test": "my0hrg",
+  "3s3zb2_k1mdynl0": {
+   "id": "3s3zb2_k1mdynl0",
+   "test": "3s3zb2",
    "kid": "k1mdynl0",
    "v": {
     "hock": 10.92,
@@ -1316,14 +1316,14 @@
     "liege": 88,
     "seil": 169,
     "sprint": 10.09,
-    "berg": 8.82
+    "berg": 15.53
    },
    "bc": "klein",
    "ex": true
   },
-  "wp4n2y_k06vh057": {
-   "id": "wp4n2y_k06vh057",
-   "test": "wp4n2y",
+  "o0s10b_k06vh057": {
+   "id": "o0s10b_k06vh057",
+   "test": "o0s10b",
    "kid": "k06vh057",
    "v": {
     "hock": 10.62,
@@ -1332,14 +1332,14 @@
     "liege": 77,
     "seil": 142,
     "sprint": 11.45,
-    "berg": 9.99
+    "berg": 21.62
    },
    "bc": "klein",
    "ex": true
   },
-  "a0k4m9_k06vh057": {
-   "id": "a0k4m9_k06vh057",
-   "test": "a0k4m9",
+  "4py8aq_k06vh057": {
+   "id": "4py8aq_k06vh057",
+   "test": "4py8aq",
    "kid": "k06vh057",
    "v": {
     "hock": 10.27,
@@ -1348,14 +1348,14 @@
     "liege": 75,
     "seil": 150,
     "sprint": 10.93,
-    "berg": 10.61
+    "berg": 23.54
    },
    "bc": "klein",
    "ex": true
   },
-  "1twi5b_k06vh057": {
-   "id": "1twi5b_k06vh057",
-   "test": "1twi5b",
+  "5te40k_k06vh057": {
+   "id": "5te40k_k06vh057",
+   "test": "5te40k",
    "kid": "k06vh057",
    "v": {
     "hock": 10.24,
@@ -1364,14 +1364,14 @@
     "liege": 87,
     "seil": 153,
     "sprint": 11.27,
-    "berg": 9.74
+    "berg": 19.56
    },
    "bc": "klein",
    "ex": true
   },
-  "my0hrg_k06vh057": {
-   "id": "my0hrg_k06vh057",
-   "test": "my0hrg",
+  "3s3zb2_k06vh057": {
+   "id": "3s3zb2_k06vh057",
+   "test": "3s3zb2",
    "kid": "k06vh057",
    "v": {
     "hock": 10.87,
@@ -1380,14 +1380,14 @@
     "liege": 78,
     "seil": 147,
     "sprint": 11.5,
-    "berg": 10.03
+    "berg": 20.33
    },
    "bc": "klein",
    "ex": true
   },
-  "wp4n2y_k0eslt7o": {
-   "id": "wp4n2y_k0eslt7o",
-   "test": "wp4n2y",
+  "o0s10b_k0eslt7o": {
+   "id": "o0s10b_k0eslt7o",
+   "test": "o0s10b",
    "kid": "k0eslt7o",
    "v": {
     "hock": 10.26,
@@ -1396,14 +1396,14 @@
     "liege": 72,
     "seil": 136,
     "sprint": 12.79,
-    "berg": 11.48
+    "berg": 25.89
    },
    "bc": "klein",
    "ex": true
   },
-  "a0k4m9_k0eslt7o": {
-   "id": "a0k4m9_k0eslt7o",
-   "test": "a0k4m9",
+  "4py8aq_k0eslt7o": {
+   "id": "4py8aq_k0eslt7o",
+   "test": "4py8aq",
    "kid": "k0eslt7o",
    "v": {
     "hock": 9.11,
@@ -1412,14 +1412,14 @@
     "liege": 70,
     "seil": 142,
     "sprint": 12.08,
-    "berg": 10.81
+    "berg": 23.72
    },
    "bc": "klein",
    "ex": true
   },
-  "1twi5b_k0eslt7o": {
-   "id": "1twi5b_k0eslt7o",
-   "test": "1twi5b",
+  "5te40k_k0eslt7o": {
+   "id": "5te40k_k0eslt7o",
+   "test": "5te40k",
    "kid": "k0eslt7o",
    "v": {
     "hock": 9.57,
@@ -1428,14 +1428,14 @@
     "liege": 75,
     "seil": 137,
     "sprint": 11.99,
-    "berg": 10.43
+    "berg": 21.11
    },
    "bc": "klein",
    "ex": true
   },
-  "my0hrg_k0eslt7o": {
-   "id": "my0hrg_k0eslt7o",
-   "test": "my0hrg",
+  "3s3zb2_k0eslt7o": {
+   "id": "3s3zb2_k0eslt7o",
+   "test": "3s3zb2",
    "kid": "k0eslt7o",
    "v": {
     "hock": 9.83,
@@ -1444,7 +1444,7 @@
     "liege": 82,
     "seil": 153,
     "sprint": 11.35,
-    "berg": 9.7
+    "berg": 19.19
    },
    "bc": "klein",
    "ex": true
