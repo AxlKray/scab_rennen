@@ -173,7 +173,7 @@ select.chip.none{color:var(--mute);font-weight:500}
 .sheet td small{display:block;color:#888;font-size:.8em}
 .sheet .box{border:1px solid #999;border-radius:3px;height:2.3em;width:7.2em;margin-left:auto;position:relative}
 .sheet .box i{position:absolute;right:.3em;bottom:.1em;font-style:normal;color:#999;font-size:.8em}
-.sheet.a4{aspect-ratio:210/297;width:min(100%,560px);overflow:visible;font-size:clamp(10px,2.6vw,13px)}.sheet.a4 .sh{border-radius:3px 3px 0 0}.sheet .cst{font-size:1.15em;margin-bottom:.4em}.sheet .cstr{display:flex;gap:.35em;min-width:0;text-align:left;line-height:1.3}.sheet .cstr>span:first-child{flex:none}.sheet .cstr>span:last-child{text-align:left}.sheet .cst .csline{display:inline-block;width:8em;border-bottom:1px solid #555}.sheet .csub{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin:1.3em 0 .2em}.sheet .csub b{font-size:1.25em}.sheet .csub span{color:#666}.sheet td.bx{border-left:1px solid #ccc}.sheet .cblk{display:flex;gap:1.5em}.sheet .cblk>span{flex:1;display:flex;gap:.4em;align-items:baseline}.sheet .cblk .csline{flex:1;width:auto}.sheet .cbt{margin-top:1em}.sheet .cbt{margin-top:.6em}.sheet .cbt td{height:2.35em}.sheet .qr{width:7.6em;height:7.6em;flex:none;margin:0 -.4em -.4em 0}.guide{max-width:760px}.guide .gsec{margin:0 0 22px}.guide h3{margin:0 0 6px;color:#2f6db3}.guide ol{margin:0;padding-left:1.3em}.guide li{margin:5px 0;line-height:1.45}.guide .tag{display:inline-block;border-radius:6px;padding:0 6px;font-weight:600}.guide .tag.g{background:#e9f6ec}.guide .tag.r{background:#fde8e7}.guide .tag.y{background:#fff6dc}
+.sheet.a4{aspect-ratio:210/297;width:min(100%,560px);overflow:visible;font-size:clamp(10px,2.6vw,13px)}.sheet.a4 .sh{border-radius:3px 3px 0 0}.sheet .cst{font-size:1.15em;margin-bottom:.4em}.sheet .cstr{display:flex;gap:.35em;min-width:0;text-align:left;line-height:1.3}.sheet .cstr>span:first-child{flex:none}.sheet .cstr>span:last-child{text-align:left}.sheet .cst .csline{display:inline-block;width:8em;border-bottom:1px solid #555}.sheet .csub{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin:1.3em 0 .2em}.sheet .csub b{font-size:1.25em}.sheet .csub span{color:#666}.sheet td.bx{border-left:1px solid #ccc}.sheet .cblk{display:flex;gap:1.5em}.sheet .cblk>span{flex:1;display:flex;gap:.4em;align-items:baseline}.sheet .cblk .csline{flex:1;width:auto}.sheet .cbt{margin-top:1em}.sheet .cbt{margin-top:.6em}.sheet .cbt td{height:2.85em}.sheet .qr{width:7.6em;height:7.6em;flex:none;margin:0 -.4em -.4em 0}.guide{max-width:760px}.guide .gsec{margin:0 0 22px}.guide h3{margin:0 0 6px;color:#2f6db3}.guide ol{margin:0;padding-left:1.3em}.guide li{margin:5px 0;line-height:1.45}.guide .tag{display:inline-block;border-radius:6px;padding:0 6px;font-weight:600}.guide .tag.g{background:#e9f6ec}.guide .tag.r{background:#fde8e7}.guide .tag.y{background:#fff6dc}
 .sheet .qrw{display:flex;flex-direction:column;align-items:center;gap:.2em}.sheet .ft{margin-top:auto;color:#999;font-size:.8em;display:flex;justify-content:space-between}
 .drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;background:var(--soft)}
 .drop.on{border-color:var(--red)}
@@ -12081,14 +12081,15 @@ const cBlk=r=>cblank?clBlocks(r):clCatBlocks(r);
 function cSelB(B){if(!csel||!B.some(b=>csel.has(b.c)))csel=new Set(B.map(b=>b.c));return B.filter(b=>csel.has(b.c))}
 const carBtns=(id,inner)=>`<div class="sheetwrap"><div class="car"><button type="button" class="carb" data-act="carprev" aria-label="Vorheriges Blatt"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="track" id="track" tabindex="0" aria-label="Blätter">${inner}</div><button type="button" class="carb" data-act="carnext" aria-label="Nächstes Blatt"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><p class="note" id="carpos" style="text-align:center;margin:0"></p></div>`;
 function cSheetHtml(r,b){const pl=planOf(b.gs[0].cat)||'';
-  return `<div class="sheet a4"><div class="sh"><span class="tt"><b>${esc(clName()+' · '+cBaseL(b.c))}</b><small>${esc([fmtDate(r.date),cCatsL(b)].filter(Boolean).join(' · '))}</small></span></div><div class="bd">
-  <div class="cst"><b>Startzeit:</b> ${pl?esc(pl):'<span class="csline"></span>'}</div>
-  ${b.gs.map(g=>`<div class="csub"><b>${esc(catL(g.cat))}</b><span>Strecke: ${esc(lapL(lapOf(r,g.cat)))}</span></div><table><thead><tr><th style="width:3em">Bib</th><th>Name</th><th style="width:3.5em">JG</th><th style="width:19%">Ziel</th><th style="width:19%">Zeit</th></tr></thead><tbody>${g.L.map(o=>`<tr><td>${o.nr}</td><td><b>${esc(o.p.name)}</b> ${esc(o.p.vorname)}${o.p.ex?'<sup class="bsp">Bsp</sup>':''}</td><td>${esc(o.p.jg)}</td><td class="bx"></td><td class="bx"></td></tr>`).join('')}</tbody></table>`).join('')}
+  return `<div class="sheet a4"><div class="sh"><span class="tt"><b>${esc([clName(),fmtDate(r.date),cBaseL(b.c)].join(' · '))}</b></span></div><div class="bd">
+  <div class="cst" style="margin-bottom:.2em"><b>Startzeit:</b> ${pl?esc(pl):'<span class="csline"></span>'}</div><div class="st" style="margin:-4px 0 8px;line-height:1.35">${cLapLines(r,b).map(([l,x])=>`<div><b>${esc(l)}:</b> ${esc(x)}</div>`).join('')}</div>
+  ${b.gs.map(g=>`<div class="csub"><b>${esc(catL(g.cat))}</b></div><table><thead><tr><th style="width:3em">Bib</th><th>Name</th><th style="width:3.5em">JG</th><th style="width:19%">Ziel</th><th style="width:19%">Zeit</th></tr></thead><tbody>${g.L.map(o=>`<tr><td>${o.nr}</td><td><b>${esc(o.p.name)}</b> ${esc(o.p.vorname)}${o.p.ex?'<sup class="bsp">Bsp</sup>':''}</td><td>${esc(o.p.jg)}</td><td class="bx"></td><td class="bx"></td></tr>`).join('')}</tbody></table>`).join('')}
   <div class="ft"><span>${esc(clName())}</span><span></span></div></div></div>`}
 const cLapsL=(r,b)=>[...new Set(b.gs.map(g=>lapL(lapOf(r,g.cat))))].join(' / ');
-function cBlankHtml(r,b){const pl=planOf(b.gs[0].cat)||'';return `<div class="sheet a4"><div class="sh"><span class="tt"><b>${esc(clName()+' · '+fmtDate(r.date))}</b><small>${esc([cBaseL(b.c),cCatsL(b)].filter(Boolean).join(' · '))}</small></span></div><div class="bd">
-  <div class="csub" style="margin-top:0"><span class="cst" style="margin:0;color:#151515;white-space:nowrap;flex:none"><b>Startzeit:</b> ${pl?esc(pl):'<span class="csline"></span>'}</span></div><div class="st" style="margin:-4px 0 8px">Strecke: ${[...new Set(b.gs.map(g=>lapL(lapOf(r,g.cat))))].map(esc).join(' · ')}</div>
-  <table class="cbt"><thead><tr><th style="width:18%">Bib</th><th style="width:34%">Zeit</th><th>Name</th></tr></thead><tbody>${'<tr><td></td><td class="bx"></td><td class="bx"></td></tr>'.repeat(24)}</tbody></table>
+const cLapLines=(r,b)=>{const by={};for(const g of b.gs){const a=g.cat.split('-')[0];(by[a]=by[a]||[]).includes(g.cat)||by[a].push(g.cat)}return Object.entries(by).flatMap(([a,cs])=>{const L=[...new Set(cs.map(c=>lapL(lapOf(r,c))))];const al=a==='Erw'?'Damen / Herren':a==='Pl'?'Plausch':a;return L.length===1?[[al,L[0]]]:cs.map(c=>[catL(c),lapL(lapOf(r,c))])})};
+function cBlankHtml(r,b){const pl=planOf(b.gs[0].cat)||'';return `<div class="sheet a4"><div class="sh"><span class="tt"><b>${esc([clName(),fmtDate(r.date),cBaseL(b.c)].join(' · '))}</b></span></div><div class="bd">
+  <div class="csub" style="margin-top:0"><span class="cst" style="margin:0;color:#151515;white-space:nowrap;flex:none"><b>Startzeit:</b> ${pl?esc(pl):'<span class="csline"></span>'}</span></div><div class="st" style="margin:-4px 0 8px;line-height:1.35">${cLapLines(r,b).map(([l,x])=>`<div><b>${esc(l)}:</b> ${esc(x)}</div>`).join('')}</div>
+  <table class="cbt"><thead><tr><th style="width:18%">Bib</th><th style="width:34%">Zeit</th><th>Name</th></tr></thead><tbody>${'<tr><td></td><td class="bx"></td><td class="bx"></td></tr>'.repeat(20)}</tbody></table>
   <div class="ft"><span></span><span></span></div></div></div>`}
 function vCSheets(){const e=clEmpty();if(e)return e;const r=clRace();const B=cBlk(r);const L=cSelB(B);const BC=clCatBlocks(r),BS=clBlocks(r);
   const same=a=>a.length===csel.size&&a.every(b=>csel.has(b.c));
@@ -12102,15 +12103,14 @@ function clBlankPdf(r,sel){
   const W=210,H=297,M=14;const B=clBlocks(r).filter(b=>!sel||sel.has(b.c));
   const cols=[['Bib',32],['Zeit',62],['Name',88]];const xs=[];cols.reduce((x,c,i)=>(xs[i]=x,x+c[1]),M);
   B.forEach((b,bi)=>{if(bi)doc.addPage();
-    doc.setFillColor(110,160,215);doc.rect(0,0,W,24,'F');
-    doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(clName()+' · '+fmtDate(r.date),M,11.5);
-    doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text([cBaseL(b.c),cCatsL(b)].filter(Boolean).join('  ·  '),M,18.5);
-    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text('Startzeit:',M,32);
-    const pl=planOf(b.gs[0].cat)||'';if(pl)doc.text(pl,M+24,32);else{doc.setDrawColor(60);doc.setLineWidth(.3);doc.line(M+22,32.8,M+62,32.8)}
-    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110);doc.text('Strecke: '+[...new Set(b.gs.map(g=>lapL(lapOf(r,g.cat))))].join(' · '),M,37);
-    let y=45;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(80);cols.forEach((c,i)=>doc.text(c[0],xs[i]+1.5,y));doc.setDrawColor(40);doc.setLineWidth(.4);doc.line(M,y+2,W-M,y+2);y+=2;
+    doc.setFillColor(110,160,215);doc.rect(0,0,W,16,'F');
+    doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text([clName(),fmtDate(r.date),cBaseL(b.c)].join('  ·  '),M,10.5);
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text('Startzeit:',M,26);
+    const pl=planOf(b.gs[0].cat)||'';if(pl)doc.text(pl,M+24,26);else{doc.setDrawColor(60);doc.setLineWidth(.3);doc.line(M+22,26.8,M+62,26.8)}
+    const LL=cLapLines(r,b);LL.forEach(([l,x],i)=>{const yy=31.5+i*4;doc.setFontSize(8.5);doc.setTextColor(110);doc.setFont('helvetica','bold');doc.text(l+':',M,yy);const lw=doc.getTextWidth(l+': ');doc.setFont('helvetica','normal');doc.text(x,M+lw,yy)});
+    let y=Math.max(39,35.5+LL.length*4+3);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(80);cols.forEach((c,i)=>doc.text(c[0],xs[i]+1.5,y));doc.setDrawColor(40);doc.setLineWidth(.4);doc.line(M,y+2,W-M,y+2);y+=2;
     doc.setDrawColor(200);doc.setLineWidth(.2);
-    while(y+10<=H-12){y+=10;doc.line(M,y,W-M,y);[xs[1],xs[2]].forEach(x=>doc.line(x,y-10,x,y))}});
+    while(y+12.5<=H-12){y+=12.5;doc.line(M,y,W-M,y);[xs[1],xs[2]].forEach(x=>doc.line(x,y-12.5,x,y))}});
   if(!B.length){doc.text('Keine Kategorie gewählt.',M,20)}
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(140);doc.text('erstellt '+fmtDate(todayStr())+', '+new Date().toTimeString().slice(0,5)+' Uhr',W/2,H-8,{align:'center'});doc.text('Seite '+i+' / '+n,W-M,H-8,{align:'right'})}
   return doc.output('arraybuffer');
@@ -12121,14 +12121,13 @@ function clSheetPdf(r,sel){
   const cols=[['Bib',12],['Name',76],['JG',16],['Ziel',39],['Zeit',39]];
   const xs=[];cols.reduce((x,c,i)=>(xs[i]=x,x+c[1]),M);let y=0;
   const baseL=c=>c==='Erw'?'Erwachsene':c==='Pl'?'Plausch':c;
-  const top=(c,pl)=>{doc.setFillColor(110,160,215);doc.rect(0,0,W,24,'F');
-    doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(clName()+' · '+cBaseL(c),M,11.5);
-    doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text([fmtDate(r.date),cCatsL(B.find(x=>x.c===c)||{cat:1})].filter(Boolean).join('  ·  '),M,18.5);
-    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text('Startzeit:',M,34);
-    if(pl)doc.text(pl,M+24,34);else{doc.setDrawColor(60);doc.setLineWidth(.3);doc.line(M+22,34.8,M+62,34.8)}
-    y=40};
+  const top=(c,pl,first)=>{doc.setFillColor(110,160,215);doc.rect(0,0,W,16,'F');
+    doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text([clName(),fmtDate(r.date),cBaseL(c)].join('  ·  '),M,10.5);
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text('Startzeit:',M,26);
+    if(pl)doc.text(pl,M+24,26);else{doc.setDrawColor(60);doc.setLineWidth(.3);doc.line(M+22,26.8,M+62,26.8)}
+    const bb=B.find(x=>x.c===c);const LL=bb?cLapLines(r,bb):[];LL.forEach(([l,x],i)=>{const yy=31.5+i*4;doc.setFontSize(8.5);doc.setTextColor(110);doc.setFont('helvetica','bold');doc.text(l+':',M,yy);const lw=doc.getTextWidth(l+': ');doc.setFont('helvetica','normal');doc.text(x,M+lw,yy)});
+    y=31+LL.length*4};
   const sub=(g,cont)=>{y+=6;doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(20);doc.text(catL(g.cat)+(cont?' (Forts.)':''),M,y);
-    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(90);doc.text('Strecke: '+lapL(lapOf(r,g.cat)),W-M,y,{align:'right'});
     y+=7;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(80);cols.forEach((c,i)=>doc.text(c[0],xs[i]+1.5,y));doc.setDrawColor(40);doc.setLineWidth(.4);doc.line(M,y+2,W-M,y+2);y+=2};
   const B=clCatBlocks(r).filter(b=>!sel||sel.has(b.c));
   B.forEach((b,bi)=>{if(bi)doc.addPage();const pl=planOf(b.gs[0].cat)||'';top(b.c,pl);
