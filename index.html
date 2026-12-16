@@ -10684,7 +10684,7 @@ function makePdf(ks,t){
     if(yb<H-24){doc.setFontSize(8);doc.setTextColor(120);doc.text('Bemerkungen',M,yb);doc.setDrawColor(200);for(let y=yb+7;y<H-14;y+=7)doc.line(M,y,y>H-35&&!k.blank?W-M-31:W-M,y)}
     if(!k.blank){qrPdf(doc,qrText(k,t),W-M-26,H-34,26);doc.setFontSize(7);doc.setTextColor(140);doc.text('ID '+k.id,W-M-13,H-4.5,{align:'center'})}
   });
-  return pdf.output('arraybuffer');
+  return credPdf(pdf).output('arraybuffer');
 }
 
 /* ---------- Import alter Testresultate (Excel, CSV, PDF) ---------- */
@@ -10746,22 +10746,22 @@ function vGuide(){const m=gMode||(clubMode?'club':'jo');
    S1('2. Test anlegen',`<ol><li>Oben <b>Neuer Test</b>: Datum, Wetter und Ort.</li><li><b>Stift</b> neben dem Test: Angaben ändern (nur wenn das Schloss offen ist).</li><li><b>Test löschen</b> (im Stift-Fenster): vorher <b>Daten (JSON)</b> oder <b>Resultate (PDF)</b> herunterladen. Löschen braucht zwei Klicks.</li><li><b>Schloss</b>: Wenn der Test fertig ist und alle Resultate eingetragen sind, den Test sperren. So wird nichts mehr versehentlich geändert.</li></ol>`),
    S1('3. Blätter vorbereiten',`<ol><li><b>Rennblätter</b>: Welches Kind ist dabei? Bei einem neuen Test sind alle aktiven Kinder dabei. Wer nicht kommt, zum Beispiel krank, Häkchen entfernen.</li><li><b>Alle</b> oder eine TG zeigt nur die Kinder dieser Gruppe. <b>PDF erstellen</b>: pro Kind ein A5-Blatt mit letztem und bestem Resultat und einem QR-Code, dazu 2 leere Blätter.</li><li>Darunter das A4 <b>Berglauf-Rennblatt</b>: Startzeit eintragen → <b>PDF erstellen</b>.</li></ol>`),
    S1('4. Am Testtag',`<ol><li>Die Werte von Hand auf dem gedruckten Blatt ins Kästchen <b>«Neues Resultat»</b> schreiben. Deutlich, mit Punkt oder Komma.</li><li>Den QR-Code unten rechts nicht beschreiben oder abdecken.</li></ol>`),
-   S1('5. Berglauf stoppen',`<ol><li><b>Berglauf stoppen</b> → <b>Start</b>. Die kurze Strecke startet gemeinsam, die lange danach im Abstand.</li><li>Im Ziel das Kind antippen: die Zeit wird gespeichert.</li><li>Nach <b>rechts</b> wischen → <b>Aufgegeben</b>. Nach <b>links</b> wischen → <b>Zurück im Lauf</b>.</li><li><b>Stopp</b> → <b>Wirklich stoppen</b>. Zu früh gestoppt: <b>Wiederherstellen</b>, die Uhr läuft weiter.</li><li>Neu starten löscht zuerst alle Zeiten (<b>Zeiten löschen</b>). Mit <b>Wiederherstellen</b> kommen sie zurück.</li></ol>`),
+   S1('5. Berglauf stoppen',`<ol><li><b>Berglauf stoppen</b> → <b>Start</b>. Die kurze Strecke startet gemeinsam, die lange danach im Abstand.</li><li>Im Ziel das Kind antippen: die Zeit wird gespeichert.</li><li>Nach <b>rechts</b> wischen → <b>Aufgegeben</b>. Nach <b>links</b> wischen → <b>Zurück im Lauf</b>. Ein gestoppter Läufer kann nicht nochmals gestoppt werden: zuerst <b>Zurück im Lauf</b>.</li><li><b>Stopp</b> → <b>Wirklich stoppen</b>. Zu früh gestoppt: <b>Wiederherstellen</b>, die Uhr läuft weiter.</li><li>Neu starten löscht zuerst alle Zeiten (<b>Zeiten löschen</b>). Mit <b>Wiederherstellen</b> kommen sie zurück.</li></ol>`),
    S1('6. Berglauf mit zwei Handys',`<ol><li>Empfohlen: ein Handy für <b>kurz</b>, eines für <b>lang</b>. So verpasst niemand ein Kind im Ziel.</li><li>Vor dem Lauf: Gerät 1 → Einstellungen → <b>Sicherung herunterladen</b> → per WhatsApp an Gerät 2 → dort <b>Sicherung laden</b>.</li><li>Beide drücken gleichzeitig <b>Start</b>. Jedes Gerät tippt nur die Kinder seiner Strecke an.</li><li>Danach Gerät 2: <b>Zeiten senden</b> → WhatsApp. Gerät 1: Nachricht kopieren → <b>Zeiten vergleichen</b> → <b>Einfügen</b>.</li><li><span class="tag y">Gelb</span> nur auf einem Gerät: wird übernommen · <span class="tag g">Grün</span> gleich · <span class="tag r">Rot</span> mehr als 1 Sekunde verschieden, richtige antippen. Dann <b>Übernehmen</b>.</li></ol>`),
    S1('7. Resultate eintragen',`<ol><li><b>Resultate</b>: die Werte direkt in die Tabelle tippen.</li><li>Oder <b>Importieren</b> → <b>Fotos der Messblätter</b>: alle Fotos auf einmal wählen. Das Kind wird über den QR-Code erkannt, die Zahlen werden gelesen.</li><li>Jeden Wert kurz kontrollieren. <span class="tag y">Gelb</span> = unsicher. Dann <b>Übernehmen</b>.</li><li><b>Importieren</b> → <b>Alte Testresultate</b>: frühere Tests aus Excel, CSV oder PDF übernehmen, damit sie in der <b>Statistik</b> und bei <b>Letztes</b> und <b>Bestes</b> auf den Messblättern erscheinen.</li></ol>`),
    S1('8. Auswerten',`<ol><li><b>Resultate</b>: Rangierung nach JG, TG, Geschlecht oder Alle. <b>Exportieren</b> als PDF oder CSV.</li><li><b>Statistik</b> → <b>Entwicklung</b>: Kurve über alle Tests, eine Linie pro TG und gestrichelt der <b>Bestwert</b> (= 100 %). <b>Gesamt</b> oder eine Disziplin wählen. Oben ist immer besser.</li><li><b>Statistik</b>: zwei Tests vergleichen, mit Fortschritt pro Kind. <b>Gesamt %</b> = mittlere Verbesserung über alle Disziplinen.</li><li><b>Resultate pro Kind</b>: auf den <b>Namen</b> eines Kindes tippen. Zeigt alle Tests mit Alter, Werten, Gesamtrang und einer <b>Kurve</b> pro Disziplin.</li><li><b>Berglauf Bestenliste</b>: die besten Zeiten pro Alter, Kurz oder Lang, Mädchen und Knaben. Alte Listen mit <b>Importieren</b> übernehmen.</li></ol>`)];
   const CL=[
-   S1('1. Teilnehmer erfassen',`<ol><li><b>Teilnehmer</b> → <b>Hinzufügen</b>: einzeln erfassen. ✕ schliesst das Formular. Oder <b>Importieren</b> (Excel, CSV, PDF, Foto).</li><li>Die Kategorie ergibt sich aus JG und Geschlecht: es erscheinen nur die passenden. Bei Damen und Herren ist auch <b>Plausch</b> wählbar.</li><li>Jedes Rennen hat seine eigene Teilnehmerliste. Häkchen <b>Dabei</b>: wer bei diesem Rennen startet.</li><li>Sortieren: auf eine Spaltenüberschrift tippen.</li></ol>`),
-   S1('2. Rennen anlegen',`<ol><li>Oben <b>Neues Rennen</b>: Datum, Technik, Ort, Wetter (frei schreiben, z.B. «sonnig, windig»), Temperatur und Schnee.</li><li>Danach <b>Übernehmen</b>: die Teilnehmer vom letzten Rennen kommen in die neue Liste, alle zuerst «nicht dabei» und ohne Bib. Oder <b>Leere Liste</b>.</li><li><b>Stift</b>: Angaben ändern. <b>Schloss</b>: Wenn das Rennen fertig ist und alle Zeiten stimmen, das Rennen sperren. Gesperrt kann man nichts mehr ändern, auch nicht mit dem Stift.</li><li><b>Rennen löschen</b> (im Stift-Fenster): vorher <b>Daten (JSON)</b> oder <b>Rangliste (PDF)</b> herunterladen. Löschen braucht zwei Klicks.</li></ol>`),
+   S1('1. Rennen anlegen',`<ol><li>Oben <b>Neues Rennen</b>: Datum, Technik, Ort, Wetter (frei schreiben, z.B. «sonnig, windig»), Temperatur und Schnee.</li><li>Danach <b>Übernehmen</b>: die Teilnehmer vom letzten Rennen kommen in die neue Liste, alle zuerst «nicht dabei» und ohne Bib. Oder <b>Leere Liste</b>.</li><li><b>Stift</b>: Angaben ändern. <b>Schloss</b>: Wenn das Rennen fertig ist und alle Zeiten stimmen, das Rennen sperren. Gesperrt kann man nichts mehr ändern, auch nicht mit dem Stift.</li><li><b>Rennen löschen</b> (im Stift-Fenster): vorher <b>Daten (JSON)</b> oder <b>Rangliste (PDF)</b> herunterladen. Löschen braucht zwei Klicks.</li></ol>`),
+   S1('2. Teilnehmer erfassen',`<ol><li><b>Teilnehmer</b> → <b>Hinzufügen</b>: einzeln erfassen. ✕ schliesst das Formular. Oder <b>Importieren</b> (Excel, CSV, PDF, Foto).</li><li>Die Kategorie ergibt sich aus JG und Geschlecht: es erscheinen nur die passenden. Bei Damen und Herren ist auch <b>Plausch</b> wählbar.</li><li>Jedes Rennen hat seine eigene Teilnehmerliste. Häkchen <b>Dabei</b>: wer bei diesem Rennen startet.</li><li>Sortieren: auf eine Spaltenüberschrift tippen.</li></ol>`),
    S1('3. Rennblätter drucken',`<ol><li><b>Rennblätter</b> → <b>Kategorien</b>: ein Blatt pro Kategorie mit allen Namen, Mädchen und Knaben zusammen.</li><li><b>Leere Blätter</b>: ein leeres Blatt pro Start mit Bib, Zeit und Name, zum Mitschreiben im Ziel.</li><li><b>Alle</b> oder ein Teil wählen, dann der <b>PDF</b>-Knopf beim jeweiligen Bereich.</li></ol>`),
-   S1('4. Rennen stoppen',`<ol><li><b>Rennen stoppen</b>: pro Start (1. Start, 2. Start …) einzeln auf <b>Start</b> tippen.</li><li>Im Ziel den Läufer antippen. Unter <b>Einstellungen</b>: Mit dem Häkchen <b>Schnelle vom letzten Rennen zuerst in Stopp-Tabelle</b> stehen die Schnellen vom früheren Rennen weiter oben in ihrer Kategorie, die übrigen nach Bib.</li><li>Nach <b>rechts</b> wischen → <b>Aufgegeben</b>. Nach <b>links</b> wischen → <b>Zurück im Lauf</b>.</li><li>Sind alle im Ziel, läuft die Uhr weiter, bis du <b>Stopp</b> tippst.</li><li><b>Stopp</b> → <b>Wirklich stoppen</b>. <b>Wiederherstellen</b> macht den Start wieder aktiv und bringt gestoppte Zeiten zurück.</li></ol>`),
+   S1('4. Rennen stoppen',`<ol><li><b>Rennen stoppen</b>: pro Start (1. Start, 2. Start …) einzeln auf <b>Start</b> tippen.</li><li>Im Ziel den Läufer antippen. Unter <b>Einstellungen</b>: Mit dem Häkchen <b>Schnelle vom letzten Rennen zuerst in Stopp-Tabelle</b> stehen die Schnellen vom früheren Rennen weiter oben in ihrer Kategorie, die übrigen nach Bib.</li><li>Nach <b>rechts</b> wischen → <b>Aufgegeben</b>. Nach <b>links</b> wischen → <b>Zurück im Lauf</b>. Ein gestoppter Läufer kann nicht nochmals gestoppt werden: zuerst <b>Zurück im Lauf</b>.</li><li>Sind alle im Ziel, läuft die Uhr weiter, bis du <b>Stopp</b> tippst.</li><li><b>Stopp</b> → <b>Wirklich stoppen</b>. <b>Wiederherstellen</b> macht den Start wieder aktiv und bringt gestoppte Zeiten zurück.</li></ol>`),
    S1('5. Mit zwei Stoppern',`<ol><li>Vor dem Rennen: Gerät 1 → Einstellungen → <b>Sicherung herunterladen</b> → Datei an Gerät 2 schicken → dort <b>Sicherung laden</b>.</li><li>Beide stoppen unabhängig.</li><li>Danach Gerät 2: <b>Zeiten senden</b> (z.B. per WhatsApp). Gerät 1: Nachricht kopieren → <b>Zeiten vergleichen</b> → <b>Einfügen</b>.</li><li><span class="tag g">Grün</span> gleich · <span class="tag r">Rot</span> verschieden, richtige antippen · <span class="tag y">Gelb</span> nur auf einem Gerät. Dann <b>Übernehmen</b>.</li></ol>`),
-   S1('6. Resultate',`<ol><li><b>Resultate</b>: Rangliste pro Kategorie, Clubmeisterin und Clubmeister.</li><li>🏆 <b>Clubmeister</b>: Liste aller Clubmeisterinnen und Clubmeister über alle Rennen. ✕ schliesst sie.</li><li>Eine Zeit korrigieren: <b>Stift</b> beim Läufer.</li><li><b>Exportieren</b> als PDF oder CSV.</li></ol>`),
+   S1('6. Resultate',`<ol><li><b>Resultate</b>: Rangliste pro Kategorie, Clubmeisterin und Clubmeister.</li><li>🏆 <b>Clubmeister</b>: Liste aller Clubmeisterinnen und Clubmeister über alle Rennen. ✕ schliesst sie.</li><li>Eine Zeit korrigieren: <b>Stift</b> beim Läufer. Links (rot umrandet) steht immer die Zeit für die Rangliste. Mit <b>⇄</b> tauschen: dann gilt die <b>Hand</b>-Zeit statt der <b>App</b>-Zeit.</li><li><b>Exportieren</b> als PDF oder CSV.</li></ol>`),
    S1('7. Einstellungen',`<ol><li><b>Zahnrad</b> → <b>Fertig</b> oben rechts schliesst.</li><li><b>Runden</b>: mit dem <b>Stift</b> Name und km ändern oder <b>Löschen</b>. <b>Runde hinzufügen</b> für eine weitere Strecke. Eine Kombination, z.B. kleine + obere Runde, als eigene Runde anlegen.</li><li><b>Startzeiten</b>: Uhrzeit pro Kategorie. Gleiche Zeit = gleicher Start.</li><li><b>Strecke pro Kategorie</b>: Anzahl Runden und welche Runde.</li></ol>`)];
   const ALL=[S1('Alle Daten sichern und laden',`<ol><li>Die Daten sind nur auf diesem Gerät gespeichert, nicht in einer Cloud.</li><li><b>Einstellungen</b> (Zahnrad) → <b>Sicherung herunterladen</b>: speichert Daten und Einstellungen in eine Datei (.json). JO Sommertest und Clubrennen haben je eine eigene Sicherung: im jeweiligen Modus herunterladen. Regelmässig machen, z.B. nach jedem Test oder Rennen.</li><li><b>Sicherung laden</b>: die Datei wählen. Nur die Daten dieses Modus werden <b>ersetzt</b>, der andere Teil bleibt.</li><li>So kommen die Daten auch auf ein neues oder zweites Gerät: Datei per WhatsApp oder Mail schicken und dort laden.</li></ol>`),S1('Auf dem Handy installieren',`<ol><li><b>iPhone:</b> Link in Safari öffnen → <b>Teilen</b> → <b>Zum Home-Bildschirm</b>.</li><li><b>Android:</b> Link in Chrome öffnen → <b>⋮</b> → <b>App installieren</b>.</li><li>Die App läuft danach auch ohne Internet.</li></ol>`)];
   return `<div class="vhead"><div><h2>Anleitung</h2></div></div>
   <div class="seg" role="group" aria-label="Anleitung" style="width:max-content;max-width:100%;margin-bottom:18px"><button type="button" data-gm="jo" aria-pressed="${m==='jo'}">JO Sommertest</button><button type="button" data-gm="club" aria-pressed="${m==='club'}">Clubrennen</button></div>
-  <div class="guide">${(m==='jo'?JO:CL).join('')}${ALL.join('')}</div>`}
+  <div class="guide">${(m==='jo'?JO:CL).join('')}${ALL.join('')}${S1('Datenschutz',`<ul><li>Alle Daten sind nur in diesem Browser gespeichert.</li><li>Keine Cloud, keine Cookies, kein Konto.</li><li>Nichts wird auf einen Server hochgeladen.</li><li>Läuft auch offline, ohne Internet (nach dem ersten Öffnen).</li></ul>`)}${S1('Kontakt',`<p>Axelle Tapponnier<br><a href="mailto:tapponnier@gmail.com">tapponnier@gmail.com</a></p>`)}</div>`}
 document.addEventListener('click',e=>{if(e.target.closest?.('#btnHelp')){gMode=null;if(location.hash==='#anleitung')render()}},true);
 after.anleitung=()=>{$$('[data-gm]').forEach(b=>b.addEventListener('click',()=>{gMode=b.dataset.gm;render()}))};
 /* ---------- Foto-Import ---------- */
@@ -11253,7 +11253,7 @@ function racePdf(t,iv){
   }
   if(!nr){doc.setFontSize(11);doc.text('Keine aktiven Kinder.',M,y+8)}
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(140);doc.text(NAME()+'  ·  erstellt '+fmtDate(todayStr())+', '+new Date().toTimeString().slice(0,5)+' Uhr',M,H-8);doc.text('Seite '+i+' / '+n,W-M,H-8,{align:'right'})}
-  return doc.output('arraybuffer');
+  return credPdf(doc).output('arraybuffer');
 }
 function raceHtml(t){
   const iv=Math.max(1,parseInt(S.cfg.bgIv)||15);const L=raceList(t);let nr=0,sec=0,lastS=0;const ms=x=>'+'+Math.floor(x/60)+':'+pad(x%60);const st=raceStart(t);const sv=st==null?'':hms(st);
@@ -11266,13 +11266,13 @@ function raceDlg(){const t=curTest();const iv=Math.max(1,parseInt(S.cfg.bgIv)||1
 /* ---------- Stoppuhr Berglauf ---------- */
 function raceOrder(t){const iv=Math.max(1,parseInt(S.cfg.bgIv)||15),pz=racePause();const out=[];let sec=0,last=0,first=true;
   for(const {c,ks} of raceList(t)){if(!ks.length)continue;if(!first)sec=last+pz;first=false;for(const k of ks){out.push({k,c,off:sec});last=sec;if(c!=='klein')sec+=iv}}return out}
-const fmtRun=s=>{s=Math.max(0,s);const m=Math.floor(s/60),x=s-m*60;return m+':'+(x<9.95?'0':'')+x.toFixed(1)};
-const parseRun=v=>{v=String(v||'').trim().replace(',','.');if(!v)return null;let m=v.match(/^(\d+)[:'.](\d{1,2}(?:\.\d+)?)$/);if(m)return (+m[1])*60+(+m[2]);m=v.match(/^\d+(?:\.\d+)?$/);return m?(+v)*60:NaN};
+const fmtRun=(s,d=2)=>{s=Math.max(0,s);const f=10**d;s=Math.round(s*f)/f;const m=Math.floor(s/60),x=s-m*60,ss=(x<10?'0':'')+x.toFixed(d);return m>=60?Math.floor(m/60)+':'+pad(m%60)+':'+ss:m+':'+ss};
+const parseRun=v=>{v=String(v||'').trim().replace(',','.');if(!v)return null;let m=v.match(/^(\d+):(\d{1,2}):(\d{1,2}(?:\.\d+)?)$/);if(m)return (+m[1])*3600+(+m[2])*60+(+m[3]);m=v.match(/^(\d+)[:'.](\d{1,2}(?:\.\d+)?)$/);if(m)return (+m[1])*60+(+m[2]);m=v.match(/^\d+(?:\.\d+)?$/);return m?(+v)*60:NaN};
 let uhTick=null,uhLock=null;const uhArm={};
 function vStop(){const e=emptyState();if(e)return e;return '<div id="uhBox"></div>'}
 after.stoppen=()=>{if($('#uhBox'))uhRender();try{if(!uhLock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{uhLock=l;l.addEventListener('release',()=>{uhLock=null})}).catch(()=>{})}catch(e){}};
 setInterval(()=>{if($('#uhClock'))uhUpd();else if(uhLock){try{uhLock.release()}catch(e){}uhLock=null}},100);
-function uhUpd(){const t=curTest(),el=$('#uhClock');if(!el||!t)return;el.textContent=t.bgRun&&!t.bgEnd?fmtRun(((t.bgPause||Date.now())-t.bgRun)/1000):'0:00.0'}
+function uhUpd(){const t=curTest(),el=$('#uhClock');if(!el||!t)return;el.textContent=t.bgRun&&!t.bgEnd?fmtRun(((t.bgPause||Date.now())-t.bgRun)/1000,1):'0:00.0'}
 function uhRow(t,o,i){const r=S.results[t.id+'_'+o.k.id];const bk=bergDisc()?.k;const v=r?.v?.[bk];const sec=r?.bgSec??null;const dnf=!!r?.bgDnf&&sec==null;const run=t.bgRun&&!t.bgEnd&&!t.locked;
   return `<button type="button" class="uhk" data-uh="${i}"${t.bgRun&&!t.bgEnd&&!t.locked?'':' disabled'}><span class="uhn">${i+1}</span><span class="uhnm"><b>${esc(o.k.name)}</b> ${esc(o.k.vorname)}${o.k.ex?'<sup class="bsp">Bsp</sup>':''}<small>${BL[o.c]}<span class="uhsep">·</span>Start<span class="uhoff">+${Math.floor(o.off/60)}:${pad(o.off%60)}</span></small></span><span class="uht">${sec!=null?esc(fmtRun(sec))+(o.off?`<small>Ziel ${esc(fmtRun(sec+o.off))}</small>`:''):dnf?'Aufg.':''}</span></button>${sec==null&&!dnf&&run?'<button type="button" class="uhdnf">Aufgegeben</button>':''}<input class="uhh" data-uhh="${i}" placeholder="Hand" inputmode="decimal" value="${esc(r?.hand||'')}" aria-label="Handmessung ${esc(o.k.vorname+' '+o.k.name)}"${t.locked?' disabled':''}>${(sec!=null||dnf)&&!t.locked?'<button type="button" class="uhundo">Zurück im Lauf</button>':''}`}
 function uhExport(){const t=curTest();if(!t)return;const T={};for(const x of Object.values(S.results))if(x.test===t.id&&x.bgSec!=null)T[x.kid]=x.bgSec;
@@ -11329,15 +11329,15 @@ function uhRender(){
     await uhSwap(curTest().bgBak);{const {bgBak,...tt}=curTest();await put('tests',tt)}uhRender();toast('Alte Zeiten wiederhergestellt')});
   const bind=()=>{
     $$('[data-uh]').forEach(b=>b.onclick=async()=>{const t=curTest();if(!t.bgRun||t.bgEnd||t.locked)return;if(t.bgPause){toast('Uhr pausiert');return}const i=+b.dataset.uh,o=O[i];const bk=bergDisc()?.k;if(!bk)return;
-      const sec=Math.round(((Date.now()-t.bgRun)/1000-o.off)*10)/10;if(sec<=0){toast('Noch nicht gestartet');return}
+      const sec=Math.round(((Date.now()-t.bgRun)/1000-o.off)*100)/100;if(sec<=0){toast('Noch nicht gestartet');return}
       const id=t.id+'_'+o.k.id,c=S.results[id];
-      if(c?.bgSec!=null&&!(uhArm[id]>Date.now())){uhArm[id]=Date.now()+3000;b.classList.add('arm');toast('Nochmals tippen zum Überschreiben');setTimeout(()=>b.classList.remove('arm'),3000);return}
+      if(c?.bgSec!=null||c?.bgDnf){toast('Schon im Ziel. Zuerst nach links wischen: Zurück im Lauf');return}
       delete uhArm[id];
       {const n={...(c||{id,test:t.id,kid:o.k.id}),v:{...(c?.v||{}),[bk]:Math.round(sec/60*10000)/10000},bgSec:sec,bc:o.c,src:'uhr'};delete n.bgDnf;await put('results',n)}
       if(o.c==='klein'){uhRender()}else{const row=$('#uhr'+i);row.classList.add('done');row.innerHTML=uhRow(curTest(),o,i);bind()}toast(o.k.vorname+' '+o.k.name+': '+fmtRun(sec))});
     $$('[data-uhh]').forEach(inp=>inp.onchange=async()=>{const t=curTest();if(t.locked)return;const i=+inp.dataset.uhh,o=O[i];const bk=bergDisc()?.k;const sec=parseRun(inp.value);
       if(Number.isNaN(sec)){toast('Zeit als m:ss eingeben, z. B. 16:25');return}
-      const id=t.id+'_'+o.k.id,c=S.results[id]||{id,test:t.id,kid:o.k.id};const n={...c,v:{...(c.v||{})},hand:sec==null?'':fmtRun(sec).replace(/\.0$/,''),bc:o.c};
+      const id=t.id+'_'+o.k.id,c=S.results[id]||{id,test:t.id,kid:o.k.id};const n={...c,v:{...(c.v||{})},hand:sec==null?'':fmtRun(sec).replace(/\.00$/,''),bc:o.c};
       if(sec==null){delete n.hand;delete n.handSec}else{n.handSec=sec;if(c.bgSec==null)n.v[bk]=Math.round(sec/60*10000)/10000}
       await put('results',n);const row=$('#uhr'+i);row.classList.toggle('done',n.bgSec!=null);row.innerHTML=uhRow(curTest(),o,i);bind()});
   };bind();
@@ -11538,6 +11538,7 @@ function pdfTable(doc,{title,sub,sub2,head,rows,right},newPage){
 }
 function logoSize(){const l=S.cfg.logo||LOGODATA;return /^data:image\/jpeg/.test(l||'')?l:null}
 function addLogo(doc,x,y,h,right){const src=logoSize();if(!src)return 0;try{const pr=doc.getImageProperties(src);const w=h*pr.width/pr.height;doc.addImage(src,'JPEG',right?x-w:x,y,w,h);return w}catch(e){return 0}}
+function credPdf(doc){const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(6);doc.setTextColor(170);const pw=doc.internal.pageSize.getWidth(),ph=doc.internal.pageSize.getHeight();doc.text('@axlkray 2026',pw/2,ph-3.5,{align:'center'})}return doc}
 function pdfFooter(doc){const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(140);const pw=doc.internal.pageSize.getWidth(),ph=doc.internal.pageSize.getHeight();doc.text(NAME()+'  ·  erstellt '+fmtDate(todayStr())+', '+new Date().toTimeString().slice(0,5)+' Uhr',12,ph-7);doc.text('Seite '+i+' / '+n,pw-12,ph-7,{align:'right'})}}
 function resultPdf(t){
   const D=disc(),R=ranks(t.id),rows=[];let g=null;
@@ -11547,7 +11548,7 @@ function resultPdf(t){
   }
   const doc=pdfDoc();
   pdfTable(doc,{title:'Rangliste '+NAME()+' '+season(t.date)+' '+t.date.slice(0,4),sub2:D.filter(d=>byOf(t,d)).map(d=>d.n+': '+byOf(t,d)).join('  ·  ')?'Gemessen von  ·  '+D.filter(d=>byOf(t,d)).map(d=>d.n+': '+byOf(t,d)).join('  ·  '):'',sub:[fmtDate(t.date),t.place,t.weather&&'Wetter: '+t.weather,t.note,'Rang in Klammern, innerhalb '+rankByL()].filter(Boolean).join('  ·  '),head:['Name','Vorname','TG','JG',...D.map(d=>d.n+' ('+d.u+')')],rows,right:[3,...D.map((_,i)=>i+4)]});
-  pdfFooter(doc);return doc.output('arraybuffer');
+  pdfFooter(doc);return credPdf(doc).output('arraybuffer');
 }
 function evalPair(){const ts=testsArr();const B=S.tests[cmpB]||curTest();const prev=ts.filter(t=>t.date<B.date);const A=S.tests[cmpA]&&S.tests[cmpA].date<B.date?S.tests[cmpA]:prev.at(-1);return{A,B,prev,ts}}
 const sdOf=a=>{a=a.filter(v=>v!=null);const n=a.length;if(n<2)return null;const m=a.reduce((x,y)=>x+y,0)/n;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(n-1))};
@@ -11641,7 +11642,7 @@ function bergPdf(){
       colY[ci]+=h+GAP}
   }
   if(first){top('klein');doc.setFontSize(11);doc.setTextColor(110);doc.text('Noch keine Zeiten',M,36)}
-  pdfFooter(doc);return doc.output('arraybuffer');
+  pdfFooter(doc);return credPdf(doc).output('arraybuffer');
 }
 function bergCsv(){let head=null;const out=[];for(const c of ['klein','gross']){const r=bergRows(c);if(!head&&r.head.length)head=['Strecke','Alter',...r.head];let jg='';for(const x of r.rows){if(Array.isArray(x))out.push([BL[c],jg,...x]);else jg=x.group.startsWith('Unter')?'unter 8':x.group.replace(' Jahre','')}}return csvText([head||['Strecke'],...out])}
 function evalPdf(A,B){
@@ -11649,7 +11650,7 @@ function evalPdf(A,B){
   const sub=A?(evGrp?gl(evKs(B,A)[0],1)+'. ':'')+'Vergleich '+fmtDate(A.date)+' (vorher) mit '+fmtDate(B.date)+' (nachher). Nur Kinder mit Resultat in beiden Tests.':fmtDate(B.date);
   pdfTable(doc,{title:'Statistik '+NAME()+' '+season(B.date)+' '+B.date.slice(0,4),sub,head:e.sumHead,rows:e.sum,right:[2,3,4,5,6,7,8,9,10]});
   if(A)pdfTable(doc,{title:'Pro Kind: '+fmtShort(A.date)+' bis '+fmtShort(B.date),sub:'Wert nachher, in Klammern die Veränderung zum Test vorher',head:e.perHead,rows:e.per,right:[3,...D.map((_,i)=>i+4),D.length+4]},true);
-  pdfFooter(doc);return doc.output('arraybuffer');
+  pdfFooter(doc);return credPdf(doc).output('arraybuffer');
 }
 function evalCsv(A,B){
   if(!A){const e=evalRows(A,B);return csvText([e.sumHead,...e.sum])}
@@ -11813,7 +11814,7 @@ function clOrder(r){ // [{p,cat,off,nr}]
   return out;
 }
 const clGroups=O=>{const g=[];for(const o of O){if(!g.length||g.at(-1).cat!==o.cat)g.push({cat:o.cat,L:[]});g.at(-1).L.push(o)}return g};
-const clTime=(r,p)=>{const x=CL.res[r.id+'_'+p.id];return x?.sec??x?.handSec??null};
+const clTime=(r,p)=>{const x=CL.res[r.id+'_'+p.id];return x?.useHand?(x?.handSec??x?.sec??null):(x?.sec??x?.handSec??null)};
 const clStart=r=>{const m=String(r?.start||'').match(/^(\d{1,2}):(\d\d)(?::(\d\d))?$/);return m?(+m[1])*3600+(+m[2])*60+(+(m[3]||0)):null};
 const offL=x=>'+'+Math.floor(x/60)+':'+pad(x%60);
 const raceSub=r=>r?[fmtDate(r.date),r.place,TECH[r.tech],r.weather].filter(Boolean).join(' · '):'';
@@ -11988,17 +11989,20 @@ function clPersDlg(p){if(!p)return;const r=clRace();const d=$('#dlg');d.classNam
     if(d.returnValue==='delete')confirmDlg(p.vorname+' '+p.name+' löschen?','Auch alle Zeiten dieser Person werden gelöscht. «Dabei» abwählen behält sie.','Löschen',()=>{for(const x of Object.values(CL.res))if(x.p===p.id)cdel('res',x.id);cdel('ppl',p.id);render()})};
   d.returnValue='';d.showModal()}
 function clResDlg(r,p){if(!p)return;const d=$('#dlg');d.className='';const id=r.id+'_'+p.id,x=CL.res[id]||{id,race:r.id,p:p.id};
-  const v=t=>t!=null?fmtRun(t):'';
-  d.innerHTML=`<form method="dialog"><h3>${esc(p.vorname+' '+p.name)}</h3><div class="form">
-  <label>Zeit<input name="sec" inputmode="decimal" placeholder="m:ss.s" value="${esc(v(x.sec))}"></label>
-  <label>Hand<input name="hand" inputmode="decimal" placeholder="m:ss" value="${esc(x.hand||'')}"></label></div>
+  const v=t=>t!=null?fmtRun(t):'';let uh=!!x.useHand;const appV=v(x.sec),handV=x.handSec!=null?fmtRun(x.handSec):(x.hand||'');
+  const sw=`<button type="button" class="icon" id="rSwap" aria-label="Tauschen" title="Tauschen" style="color:var(--redd)"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13M12.5 3.5L16 7l-3.5 3.5M17 13H4M7.5 9.5L4 13l3.5 3.5"/></svg></button>`;
+  d.innerHTML=`<form method="dialog"><h3>${esc(p.vorname+' '+p.name)}</h3><div class="form" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end">
+  <label><span id="lL">${uh?'Hand':'App'}</span><input data-time name="tl" inputmode="decimal" placeholder="x:xx.xx" value="${esc(uh?handV:appV)}" style="border-color:#d93025;box-shadow:0 0 0 1px #d93025"></label>${sw}
+  <label><span id="lR">${uh?'App':'Hand'}</span><input data-time name="tr" inputmode="decimal" placeholder="x:xx.xx" value="${esc(uh?appV:handV)}"></label></div>
   <div class="row" style="justify-content:space-between;margin-top:14px"><button value="delete" class="danger" formnovalidate>Löschen</button><div class="row"><button value="cancel" class="ghost" formnovalidate>Abbrechen</button><button value="ok" class="pri">Speichern</button></div></div></form>`;
   const F=d.querySelector('form');
-  F.addEventListener('submit',e=>{if(e.submitter?.value!=='ok')return;for(const k of ['sec','hand'])if(Number.isNaN(parseRun(F[k].value))){e.preventDefault();toast('Zeit als m:ss eingeben, z. B. 16:25');F[k].focus();return}});
+  $('#rSwap').onclick=()=>{const a=F.tl.value;F.tl.value=F.tr.value;F.tr.value=a;uh=!uh;$('#lL').textContent=uh?'Hand':'App';$('#lR').textContent=uh?'App':'Hand';F.tl.focus()};
+  F.addEventListener('submit',e=>{if(e.submitter?.value!=='ok')return;for(const k of ['tl','tr'])if(Number.isNaN(parseRun(F[k].value))){e.preventDefault();toast('Zeit als x:xx.xx eingeben, z. B. 0:28.71');F[k].focus();return}});
   d.onclose=()=>{const n={...x};
-    if(d.returnValue==='ok'){const sec=parseRun(F.sec.value),h=parseRun(F.hand.value);if(sec==null)delete n.sec;else n.sec=sec;if(h==null){delete n.hand;delete n.handSec}else{n.hand=fmtRun(h).replace(/\.0$/,'');n.handSec=h}cput('res',n);render();toast('Gespeichert')}
-    if(d.returnValue==='delete'){delete n.sec;delete n.hand;delete n.handSec;cput('res',n);render();toast('Zeit gelöscht')}};
-  d.returnValue='';d.showModal();F.sec.select()}
+    if(d.returnValue==='ok'){const sec=parseRun(uh?F.tr.value:F.tl.value),h=parseRun(uh?F.tl.value:F.tr.value);if(sec==null)delete n.sec;else n.sec=sec;if(h==null){delete n.hand;delete n.handSec}else{n.hand=fmtRun(h).replace(/\.00$/,'');n.handSec=h}if(uh)n.useHand=true;else delete n.useHand;cput('res',n);render();toast('Gespeichert')}
+    if(d.returnValue==='delete'){delete n.sec;delete n.hand;delete n.handSec;delete n.useHand;cput('res',n);render();toast('Zeit gelöscht')}};
+  d.returnValue='';d.showModal();F.tl.select()}
+
 function clRaceDlg(r){
   const isNew=!r;r=r||{date:todayStr(),weather:'',place:'Loipe Amslen',tech:'kl',gap:60};
   const d=$('#dlg');d.className='';
@@ -12031,6 +12035,7 @@ function clDelRaceDlg(r){const d=$('#dlg');d.className='';
     for(const x of Object.values(CL.res))if(x.race===r.id)cdel('res',x.id);cdel('races',r.id);clCur=null;d.close();render();toast('Rennen gelöscht')};
   d.onclose=null;d.returnValue='';if(!d.open)d.showModal()}
 
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches?.('input[data-time],input[data-cuh],input[data-uhh],#cmpIn'))return;const v=t.value,i=v.indexOf(':'),j=v.indexOf(':',i+1);if(i<0||j<0||v.includes('.'))return;const c=t.selectionStart;t.value=v.slice(0,j)+'.'+v.slice(j+1);try{t.setSelectionRange(c,c)}catch(x){}});
 /* --- Teilnehmer --- */
 let tSort={k:'cat',d:1};
 function vTeil(){
@@ -12114,7 +12119,7 @@ function clBlankPdf(r,sel){
     for(;;){if(y+12.5>H-12){if(rows>=need)break;doc.addPage();band(true);y=26;thead();continue}y+=12.5;rows++;doc.line(M,y,W-M,y);[xs[1],xs[2]].forEach(x=>doc.line(x,y-12.5,x,y))}});
   if(!B.length){doc.text('Keine Kategorie gewählt.',M,20)}
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(140);doc.text('erstellt '+fmtDate(todayStr())+', '+new Date().toTimeString().slice(0,5)+' Uhr',W/2,H-8,{align:'center'});doc.text('Seite '+i+' / '+n,W-M,H-8,{align:'right'})}
-  return doc.output('arraybuffer');
+  return credPdf(doc).output('arraybuffer');
 }
 function clSheetPdf(r,sel){
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
@@ -12140,7 +12145,7 @@ function clSheetPdf(r,sel){
         y+=9;doc.setDrawColor(200);doc.setLineWidth(.2);doc.line(M,y,W-M,y);[xs[3],xs[4]].forEach(x=>doc.line(x,y-9,x,y))}})});
   if(!B.length){top('-','');doc.text('Keine Teilnehmer.',M,y+8)}
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(7.5);doc.setTextColor(140);doc.text(clName()+'  ·  erstellt '+fmtDate(todayStr())+', '+new Date().toTimeString().slice(0,5)+' Uhr',M,H-8);doc.text('Seite '+i+' / '+n,W-M,H-8,{align:'right'})}
-  return doc.output('arraybuffer');
+  return credPdf(doc).output('arraybuffer');
 }
 after.crb=()=>{carSetup();$$('[data-csel]').forEach(c=>c.addEventListener('change',()=>{c.checked?csel.add(c.dataset.csel):csel.delete(c.dataset.csel);carIdx=0;render()}));const upd=(cat,ch)=>{const r=clRace();cput('races',{...r,laps:{...(r.laps||{}),[cat]:{...lapOf(r,cat),...ch}}});render()};
   $$('[data-lapn]').forEach(s=>s.addEventListener('change',()=>upd(s.dataset.lapn,{n:+s.value})));
@@ -12152,7 +12157,7 @@ const cArm={};
 function vCStop(){const e=clEmpty();if(e)return e;return '<div id="cuBox"></div>'}
 after.cstop=()=>{cuRender();try{if(!uhLock&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{uhLock=l;l.addEventListener('release',()=>{uhLock=null})}).catch(()=>{})}catch(e){}};
 setInterval(()=>{const els=$$('[data-cclock]');if(!els.length)return;const r=clRace();els.forEach(el=>{const L=el.dataset.cclock.split('|').map(k=>catStart(r,k)).filter(Boolean),now=Date.now(),c=L.find(c=>!c.end);let e=null;if(!c&&L.length)e=L.reduce((a,b)=>(b.endAt||0)>(a.endAt||0)?b:a);
-    el.textContent=c?fmtRun(((c.p||now)-c.t)/1000):e&&e.auto&&now-e.endAt<10000?fmtRun((now-e.t)/1000):'0:00.0'})},100);
+    el.textContent=c?fmtRun(((c.p||now)-c.t)/1000,1):e&&e.auto&&now-e.endAt<10000?fmtRun((now-e.t)/1000,1):'0:00.0'})},100);
 function swipeUndo(box){if(box.dataset.sw)return;box.dataset.sw=1;let st=null,moved=false;
   const close=x=>box.querySelectorAll('.uhrow.swo,.uhrow.swr').forEach(r=>r!==x&&r.classList.remove('swo','swr'));
   box.addEventListener('pointerdown',e=>{const k=e.target.closest('.uhrow .uhk');moved=false;if(!k||!box._can?.())return;const row=k.parentElement;const L=row.classList.contains('done'),Rr=!L&&!!row.querySelector('.uhdnf');if(!L&&!Rr)return;st={x:e.clientX,y:e.clientY,k,row,dx:0,L,Rr}});
@@ -12293,15 +12298,15 @@ function cuRender(){const box=$('#cuBox');if(!box)return;const r=clRace();const 
   two('#cuReset','Zurücksetzen','Wirklich zurücksetzen?',()=>{cuSwap(null);cuRender()});
   two('#cuUndo','Wiederherstellen','Alte Zeiten wiederherstellen?',()=>{cuSwap(clRace().bak);cuRender();toast('Alte Zeiten wiederhergestellt')});
   $$('[data-cu]').forEach(b=>b.onclick=()=>{const r=clRace();if(r.locked)return;const o=O.find(o=>o.p.id===b.dataset.cu);const c=catStart(r,o.cat);if(!c||c.end)return;if(c.p){toast('Uhr pausiert');return}
-    const sec=Math.round((Date.now()-c.t)/100)/10;
+    const sec=Math.round((Date.now()-c.t)/10)/100;
     const id=r.id+'_'+o.p.id,x=CL.res[id];
-    if(x?.sec!=null&&!(cArm[id]>Date.now())){cArm[id]=Date.now()+3000;b.classList.add('arm');toast('Nochmals tippen zum Überschreiben');setTimeout(()=>b.classList.remove('arm'),3000);return}
+    if(x?.sec!=null||x?.dnf){toast('Schon im Ziel. Zuerst nach links wischen: Zurück im Lauf');return}
     delete cArm[id];{const n={...(x||{id,race:r.id,p:o.p.id}),sec};delete n.dnf;cput('res',n)}
     const all=cuAll(r,O,o.cat);
     if(all){toast(catL(o.cat)+': alle im Ziel')}else toast(o.p.vorname+' '+o.p.name+': '+fmtRun(sec));
     cuRender()});
   $$('[data-cuh]').forEach(inp=>inp.onchange=()=>{const r=clRace();if(r.locked)return;const sec=parseRun(inp.value);if(Number.isNaN(sec)){toast('Zeit als m:ss eingeben, z. B. 16:25');return}
-    const id=r.id+'_'+inp.dataset.cuh,c=CL.res[id]||{id,race:r.id,p:inp.dataset.cuh};const n={...c};if(sec==null){delete n.hand;delete n.handSec}else{n.hand=fmtRun(sec).replace(/\.0$/,'');n.handSec=sec}cput('res',n);inp.value=n.hand||''});
+    const id=r.id+'_'+inp.dataset.cuh,c=CL.res[id]||{id,race:r.id,p:inp.dataset.cuh};const n={...c};if(sec==null){delete n.hand;delete n.handSec}else{n.hand=fmtRun(sec).replace(/\.00$/,'');n.handSec=sec}cput('res',n);inp.value=n.hand||''});
 }
 
 /* --- Resultate --- */
@@ -12328,7 +12333,7 @@ function vCRes(){const e=clEmpty();if(e)return e;const r=clRace();const all=clRa
   <div style="display:grid;gap:26px">${R.map(g=>`<div><h3 class="rch" style="margin:0 0 6px">${esc(catL(g.cat))} <span class="st">${esc(lapL(lapOf(r,g.cat)))}</span></h3><div class="scroll"><table class="crt" style="table-layout:fixed;width:100%;min-width:560px"><thead><tr><th class="n c1" style="width:4em">Rang</th><th class="c2" style="width:4em">Bib</th><th>Name</th><th class="cv">Vorname</th><th class="n cj" style="width:5em">JG</th><th class="n c6" style="width:7em">Zeit</th><th class="n c7" style="width:7em"><span class="lgl">Rückstand</span><span class="sml">+</span></th>${r.locked?'':'<th class="c8" style="width:3.8em"></th>'}</tr></thead><tbody>${g.L.map(o=>`<tr${o.p.ex?' class="exrow"':''}${o.t==null?' style="color:var(--mute)"':''}><td class="n">${o.rank&&o.rank<=3?`<span class="medal m${o.rank}">${o.rank}</span>`:`<b>${o.rank?o.rank+'.':''}</b>`}</td><td>${o.nr}</td><td><b>${esc(o.p.name)}</b><wbr>${o.p.ex?'<sup class="bsp">Bsp</sup>':''}<span class="cm"> ${esc(o.p.vorname)}</span></td><td class="cv">${esc(o.p.vorname)}</td><td class="n cj">${esc(o.p.jg)}</td><td class="n"><b>${o.t==null?(o.dnf?'Aufg.':'–'):esc(fmtRun(o.t))}</b></td><td class="n">${esc(gapL(o.gap))}</td>${r.locked?'':`<td><button class="icon" data-cact="editres" data-id="${esc(o.p.id)}" aria-label="Bearbeiten" title="Bearbeiten">${PEN}</button></td>`}</tr>${champ(o)?`<tr class="champrow"><td></td><td></td><td style="overflow:visible;white-space:nowrap"><span class="champ"><span class="tro">🏆</span>${champ(o)} ${esc(clRace()?.date?.slice(0,4)||'')}</span></td><td class="cv"></td><td class="cj"></td><td></td><td></td>${r.locked?'':'<td></td>'}</tr>`:''}`).join('')}</tbody></table></div></div>`).join('')}</div>`}
 const catS=k=>{const [c,x]=k.split('-');if(c==='Erw')return x==='w'?'D':'H';if(c==='Pl')return 'Pl '+(x==='w'?'D':'H');return c+' '+(x==='w'?'M':'K')};
 const fmtC=x=>fmtRun(x);
-const gapC=x=>{if(x==null)return '-';const m=Math.floor(x/60),r=x-m*60;return pad(m)+':'+(r<9.95?'0':'')+r.toFixed(1)};
+const gapC=x=>{if(x==null)return '-';x=Math.round(x*100)/100;const m=Math.floor(x/60),r=x-m*60;return pad(m)+':'+(r<10?'0':'')+r.toFixed(2)};
 const catPdfL=k=>{const [c,s]=k.split('-');if(c==='Erw')return s==='w'?'Damen':'Herren';if(c==='Pl')return 'Plausch '+(s==='w'?'Damen':'Herren');return (s==='w'?'Mädchen ':'Knaben ')+c};
 function clResPdf(r){
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
@@ -12352,24 +12357,24 @@ function clResPdf(r){
     doc.setLineWidth(.5);doc.line(M,52,W-M,52);y=58};
   top();let wasAd=false;
   for(const g of R){
-    const ad=adultCat(g.cat);if(y>H-40||(ad&&!wasAd&&y>58)){doc.addPage();top()}wasAd=ad;
-    const bar=c=>{doc.setFillColor(214,214,214);doc.rect(M,y,W-2*M,8,'F');doc.setDrawColor(20);doc.setLineWidth(.4);doc.line(M,y+8,W-M,y+8);
-      doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20);doc.text(catPdfL(g.cat)+' - '+lapL(lapOf(r,g.cat))+(c?'  (Forts.)':''),M+1,y+5.6);y+=8};bar(false);
+    const ad=adultCat(g.cat);if(y>H-30||(ad&&!wasAd&&y>58)){doc.addPage();top()}wasAd=ad;
+    const bar=c=>{doc.setFillColor(214,214,214);doc.rect(M,y,W-2*M,6,'F');doc.setDrawColor(20);doc.setLineWidth(.3);doc.line(M,y+6,W-M,y+6);
+      doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(20);doc.text(catPdfL(g.cat)+' - '+lapL(lapOf(r,g.cat))+(c?'  (Forts.)':''),M+1,y+4.3);y+=6};bar(false);
     g.L.forEach((o,i)=>{
-      if(y>H-20){doc.addPage();top();bar(true)}
-      if(i%2===0){doc.setFillColor(236,236,236);doc.rect(M,y,W-2*M,8,'F')}
-      const yy=y+5.6;doc.setFontSize(10.5);doc.setTextColor(o.t==null?120:20);
+      if(y>H-17){doc.addPage();top();bar(true)}
+      if(i%2===0){doc.setFillColor(236,236,236);doc.rect(M,y,W-2*M,4.8,'F')}
+      const yy=y+3.5;doc.setFontSize(9);doc.setTextColor(o.t==null?120:20);
       doc.setFont('helvetica','bold');doc.text(o.rank?String(o.rank):'',X.rang,yy);
       doc.setFont('helvetica','normal');doc.text(String(o.nr??''),X.nr,yy);
-      doc.setFont('helvetica','bold');doc.text(o.p.vorname+' '+String(o.p.name).toUpperCase(),X.name,yy);if(champ({...o,cat:g.cat})){const nw=doc.getTextWidth(o.p.vorname+' '+String(o.p.name).toUpperCase()+'  ');doc.setFont('helvetica','bolditalic');doc.setFontSize(9);doc.setTextColor(160,115,0);doc.text(champ({...o,cat:g.cat}),X.name+nw,yy);doc.setFontSize(10.5);doc.setTextColor(o.t==null?120:20)}
+      doc.setFont('helvetica','bold');doc.text(o.p.vorname+' '+String(o.p.name).toUpperCase(),X.name,yy);if(champ({...o,cat:g.cat})){const nw=doc.getTextWidth(o.p.vorname+' '+String(o.p.name).toUpperCase()+'  ');doc.setFont('helvetica','bolditalic');doc.setFontSize(8);doc.setTextColor(160,115,0);doc.text(champ({...o,cat:g.cat}),X.name+nw,yy);doc.setFontSize(9);doc.setTextColor(o.t==null?120:20)}
       doc.setFont('helvetica','normal');doc.text(String(o.p.jg),X.jg,yy);
       doc.setFont('helvetica','bold');doc.text(o.t==null?(o.dnf?'Aufg.':'–'):fmtC(o.t),X.zeit,yy,{align:'right'});
       doc.setFont('helvetica','normal');doc.text(o.t==null?'':o.rank===1?'-':gapC(o.gap),X.gap,yy,{align:'right'});
-      y+=8});
-    y+=6;
+      y+=4.8});
+    y+=4;
   }
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(140);doc.text('Clubrennen  ·  '+'erstellt '+fmtDate(todayStr())+', '+new Date().toTimeString().slice(0,5)+' Uhr',M,H-8);doc.text('Seite '+i+' / '+n,W-M,H-8,{align:'right'})}
-  return doc.output('arraybuffer')}
+  return credPdf(doc).output('arraybuffer')}
 function clResCsv(r){const out=[['Kategorie','Rang','Bib','Name','Vorname','JG','Zeit','Rückstand']];for(const g of clRankF(r))for(const o of g.L)out.push([catL(g.cat),o.rank||'',o.nr,o.p.name,o.p.vorname,o.p.jg,o.t==null?(o.dnf?'aufgegeben':''):fmtRun(o.t),gapL(o.gap)]);return csvText(out)}
 
 /* --- Beispieldaten --- */
