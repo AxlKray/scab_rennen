@@ -12094,7 +12094,7 @@ function vCSheets(){const e=clEmpty();if(e)return e;const r=clRace();const B=cBl
   const same=a=>a.length===csel.size&&a.every(b=>csel.has(b.c));
   const seg=(m,BB,lbl)=>{const act=(m==='b')===cblank;return `<div class="seg" role="group" aria-label="${lbl}">${[['call','Alle',act&&same(BB),''],...BB.map(b=>['cone',b.lb,act&&csel.size===1&&csel.has(b.c),b.c])].map(([a,l,on,c])=>`<button type="button" data-cact="${a}" data-m="${m}"${c?` data-c="${esc(c)}"`:''} aria-pressed="${on}">${esc(l)}</button>`).join('')}</div>`};
   const hd=(t,m,BB,mt)=>{const n=((m==='b')===cblank)?L.length:BB.length;return `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:${mt}px 0 10px"><h3 style="margin:0">${t}</h3><button class="pri" data-cact="sheetpdf" data-m="${m}"${n?'':' disabled'}>PDF (${n} ${n===1?'Blatt':'Blätter'})</button></div>`};
-  return `<div class="vhead"><div><h2>Rennblätter</h2></div></div>
+  return `<div class="vhead"><div><h2>Rennblätter ${esc('Clubrennen '+r.date.slice(0,4))}</h2></div></div>
   <div style="display:grid;gap:28px"><div class="panel">${hd('Kategorien','n',BC,0)}${seg('n',BC,'Kategorien')}${hd('Leere Blätter','b',BS,22)}${seg('b',BS,'Starts')}</div>
   ${B.length?carBtns('track',(L.length?L:B).map(b=>`<div class="slide">${cblank?cBlankHtml(r,b):cSheetHtml(r,b)}</div>`).join('')):'<p class="note">Keine Teilnehmer dabei.</p>'}</div>`}
 function clBlankPdf(r,sel){
